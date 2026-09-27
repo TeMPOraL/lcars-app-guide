@@ -2,7 +2,7 @@
 
 A design language for working displays that look like they belong on the show and that you can actually fly by. It was worked out on the KSP Ops panel (`static/ops.js`) and is meant to carry over to other displays, starting with Home Assistant.
 
-**Status: draft v0.2 (2026-09-28).** Rules will change as they are tried on real screens. Each rule is marked:
+**Status: draft v0.3 (2026-09-28).** Illustrated examples: `docs/rulebook-plates.html` (published at https://claude.ai/artifact/X5QejuZ7LcpqMFkrjV4pEM). Rules will change as they are tried on real screens. Each rule is marked:
 
 - **[ADOPTED]** — decided by the user, or proven on the Ops panel and approved.
 - **[PROPOSED]** — drawn from the sources below or from Claude's judgement, not yet judged against a real example. Treat as a strong default, not law.
