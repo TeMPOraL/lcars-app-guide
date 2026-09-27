@@ -12,14 +12,15 @@ Each rule has a statement, a reason (**Why**), and where it shows up (**Seen in*
 
 ---
 
-## 0. The four principles
+## 0. The principles
 
-Every rule below serves one or more of these. If a rule ever works against them, the principle wins.
+Every rule below serves one or more of these. If a rule ever works against them, the principle wins. Principles 1–4 are adopted; principle 5 is the user's stated direction, still being worked into rules.
 
 1. **Function over form.** Every pixel has a job. Decoration that carries no data is removed, however pretty. (Tufte: maximise data ink, remove chart junk.)
 2. **The shape tells the truth.** A picture must encode the data so that it reads correctly at a glance, with no mental correction. A shallow dip looks shallow; a calm day looks calm.
 3. **Least effort for the critical.** The most important real-time information goes where it costs the least eye and head movement, and the operator never has to search for it.
 4. **Obviously LCARS.** It must look like it could be on screen in the show, with no out-of-universe wording. The canon look is a constraint that the first three principles work inside, not a veneer on top.
+5. **Read at a glance, reward study.** A display works at two distances. At a glance, the critical values and any alert read instantly (aviation and industrial practice). On study, the same display yields detail: context, history, limits, relationships (Tufte's "micro/macro" reading, where the eye moves freely between the whole and the detail). Detail is welcome as long as it is *quieter* than the glance layer and never masks a critical value or alert. See the salience layers in section 4b.
 
 ---
 
@@ -89,11 +90,13 @@ Every rule below serves one or more of these. If a rule ever works against them,
 | Sky `#99CCFF` | `sky` | Planned or predicted: post-burn orbit, forecast values |
 | Blue `#9999FF` | `blue` | Fixed references: atmosphere top, circular-orbit speed, scale frames |
 | Lilac `#CC99CC` | `lilac` | Labels and scales |
-| Yellow `#FFCC33` | `yellow` | Caution; currently also the node/burn itself (see C7) |
+| Yellow `#FFCC33` | `yellow` | Caution (the burn still uses it on the Ops panel until C7 is applied) |
 | Red `#FF5555` | `red` | Warning; impact |
 | Gold `#F0B030` | `gold` | Illumination: sun direction, day/night, terminator [PROPOSED; already used on the panel] |
 | Grey `#6E5E6E` | `dim` | Disabled, no data, not applicable |
 | Dark `#2B2330` | `off` | Unlit segments, empty bar background |
+
+The full palette, including frame-only and unused colours, is in Appendix A.
 
 A new element takes the colour of the thing it belongs to. If it belongs to the current trajectory, it's tan, even when it's a marker on a sky-coloured plot.
 *Why:* the user caught a PE diamond on the current path drawn in the post-burn colour. One colour meaning one thing everywhere lets the eye sort data without reading labels. This is the same idea as aviation's white (current) versus magenta (commanded or planned).
@@ -102,13 +105,16 @@ A new element takes the colour of the thing it belongs to. If it belongs to the 
 *Why:* colour vision varies and lighting changes; aviation guidance requires redundant coding for critical information.
 *Seen in:* post-burn path is sky *and* dashed; caution band is yellow *and* reads CAUTION.
 
+**C5 [OPEN] Day and night palettes.** A wall display in a bedroom or hallway at night may need a dimmed palette, as ship bridges use day, dusk and night modes. Not needed for the KSP panel.
+
 **C6 [PROPOSED] Frame colours group; data colours mean.** The chrome (sidebar blocks, header bars, elbows, buttons) uses the pastel palette for grouping and rhythm only: neighbouring blocks differ so the eye can separate them, and a family of related controls shares a colour. Chrome colours carry no data meaning, so a blue sidebar block does *not* mean "fixed reference". The one exception: a chrome block may take the caution or warning colour to show that its section has an active alert (A2).
 *Why:* in every canon example the block colours follow grouping and visual rhythm, not a legend (the engineering rendering alternates yellow, blue and cream rows; the runabout buttons come in colour families). Data colours (C3) apply only to data marks: lines, markers, values, bars.
 *Open detail:* canon also turns whole panels red during red alert. A whole-screen shift for a WARNING could be a canon-faithful escalation, if it stays rare (A5).
 
-**C7 [OPEN] Burn colour.** Yellow is both the caution colour and the identity of the burn (node marker, burn arc, BURN section). A real caution in that area then doesn't stand out. Options: give burns their own colour (peach `#FF8866` is in the palette and unused), or keep yellow and accept the overlap.
-
-**C5 [OPEN] Day and night palettes.** A wall display in a bedroom or hallway at night may need a dimmed palette, as ship bridges use day, dusk and night modes. Not needed for the KSP panel.
+**C7 [ADOPTED] Commanded actions get their own colour, not the caution colour.** A burn (node marker, burn arc, burn countdown) must not be yellow, because yellow means caution (C2). *Hue [OPEN]:* to be chosen on the real monitor (L8). Candidates:
+- peach `#FF8866`: already in the palette and unused, but close to the orange of the in-atmosphere trajectory;
+- rose `#FF88BB`: echoes aviation's magenta for commanded targets; needs checking against red and lilac;
+- violet `#AA88FF`: clearly separate from the warm colours; needs checking against blue and lilac.
 
 ---
 
@@ -116,10 +122,10 @@ A new element takes the colour of the thing it belongs to. If it belongs to the 
 
 **T1 [ADOPTED] Antonio, uppercase, tabular figures.** Condensed LCARS typeface; digits in fixed-width form so values don't jiggle as they change.
 
-**T2 [ADOPTED] Units go in the label, not in the value.** Write "MAX q · KPA" over a column of bare numbers, using the `LABEL · UNIT` form everywhere.
+**T2 [ADOPTED] Shared units go in the label.** Write "MAX q · KPA" over a column of bare numbers, using the `LABEL · UNIT` form.
 *Why:* frees width for the numbers (large values no longer overflow) and removes repeated ink.
 *Seen in:* the pass table; the tape headers ("ALTITUDE · KM").
-*Scope [PROPOSED]:* required for columns, tables and repeated values. A large standalone readout may keep a small unit after the value ("405.2 M/S"), since there the unit costs no width. The Ops panel readouts currently do this.
+*Scope [ADOPTED]:* when several numbers share a unit (a table, a column, a set of rows), the unit moves to the header or label. Otherwise a small unit after the value is the ideal form, especially where related readouts with *different* units are grouped together (for example BURN: ΔV 405.2 M/S, time 325.9 S). The Ops panel readouts are the reference for this.
 
 **T3 [ADOPTED] Don't show digits that can't be read.** Numbers that change faster than about twice a second blur into noise. Either update the text at about 2 Hz or show the quantity as a graphic (tape, bar, trend) and keep the number slow.
 *Why:* 50 Hz text updates were unreadable on the real panel.
@@ -159,6 +165,38 @@ Starting guide (a default, not a law):
 
 **R4 [PROPOSED] Canon tape and bar detail is encouraged when it carries data.** Range brackets, top and bottom triangle bugs, and bracketed groups are all part of the canon vocabulary. Use them freely when each one carries a value or a limit.
 *Why:* the user's note; much of this vocabulary likely came to LCARS from real instruments, and it's data-dense.
+
+**R5 [ADOPTED] Prefer a value in context over a bare value.** Where the operator judges a value against something (a limit, a normal range, a target, yesterday), show the value *on* a scale with that something marked, not a number alone. This is the industrial "analog indicator" idea: position against limits is read faster and more reliably than a number the operator must compare in their head.
+*Why:* user's agreement with the high-performance HMI principle; also principle 5.
+
+---
+
+## 4b. Readout vocabulary [PROPOSED, to iterate]
+
+A ladder of readout forms, from least to most context. Pick the lowest rung that answers the operator's question (R1), then add rungs only when they carry data.
+
+| Rung | Form | Answers | Canon or source |
+|---|---|---|---|
+| 1 | **Plain value**, small unit after (T2) | What is it? | Everywhere |
+| 2 | **Value + state word** (NOMINAL, STOP, CISZA) | Is it doing something? | Sidebar status words |
+| 3 | **Limit bar:** segmented bar with limit ticks and zone colour on lit segments only (R3) | Is it near a limit? | Medical panel bars; ISA-101 analog indicator |
+| 4 | **Range bar:** value marker plus brackets for normal range, and optionally today's min/max span | Is it normal for now? How much has it moved? | Canon range brackets; weather hi/lo |
+| 5 | **Target bar:** measured bar plus a target or setpoint bug, over quiet range bands (a *bullet graph*) | How far from what I want? | Stephen Few's bullet graph; climate setpoints, ΔV vs node |
+| 6 | **Deviation bar:** bar growing from a centre zero | Which way, how much off? | Battery current ±; attitude error |
+| 7 | **Relationship scale:** two or more values on one scale, with the gap between them drawn (G4) | How close are these to each other? | Temperature vs dew point; current vs post-burn PE |
+| 8 | **Trend strip (sparkline)** on a fixed scale (G1), with the current point marked and, optionally, the min and max | Where is it heading? Has it been steady? | Tufte's sparklines; barometer |
+| 9 | **Moving tape** with value bugs and a rate marker | Fast-changing value where rate matters | Ops FLIGHT tapes; aviation speed and altitude tapes |
+| 10 | **Small multiples:** many channels drawn identically on the same scale, side by side | Which one is different? | Transporter bars; per-room temperatures; per-cell battery voltages |
+| 11 | **Dot matrix / status dots** | Which of many on/off states are set? | DS9 dot matrix; engineering table dots |
+
+**Salience layers.** Every element belongs to one of three layers, and each layer is visibly quieter than the one above it:
+1. *Glance layer:* the critical value (large, bright) and any caution or warning colour.
+2. *Context layer:* bars, brackets, bugs, the current trace. Medium weight, palette colours.
+3. *Study layer:* ticks, scales, history, fine labels, secondary values. Small, dim (`dim`, `lilac`, `off`).
+
+An element may only move up a layer when its state becomes abnormal (C2). Detail in the study layer is how a screen gets dense without getting noisy.
+
+*Open questions:* when to combine rungs (a range bar *with* a trend strip?), how many rungs a single readout may carry before it stops reading at a glance, and which rungs suit touch displays. These need examples to judge.
 
 ---
 
@@ -275,10 +313,40 @@ None of these has been read for this rulebook yet; they are the list for future 
 - IEC 62288 (ship bridge displays): day, dusk and night palettes (C5).
 - Airbus "quiet dark cockpit" philosophy (A1).
 - Canon LCARS screens, via screenshots the user provides: vocabulary for R4.
+- Edward Tufte, *The Visual Display of Quantitative Information*, *Envisioning Information* (micro/macro readings, small multiples) and *Beautiful Evidence* (sparklines): principle 5, section 4b.
+- Stephen Few, *Information Dashboard Design*, and his bullet graph design specification: rung 5 of 4b.
+
+---
+
+## Appendix A: palette
+
+Every colour token in `static/ops.js`, including the ones not yet used, so new work picks from a known set instead of inventing colours. "Uses" counts references in `ops.js` as of 2026-09-28.
+
+| Token | Hex | Role | Uses |
+|---|---|---|---|
+| `tan` | `#FFCC99` | Data: current state (C3); also chrome | 56 |
+| `dim` | `#6E5E6E` | Disabled, no data, study-layer labels | 45 |
+| `lilac` | `#CC99CC` | Labels and scales; also chrome | 27 |
+| `blue` | `#9999FF` | Data: fixed references; also chrome | 26 |
+| `sky` | `#99CCFF` | Data: planned or predicted | 26 |
+| `red` | `#FF5555` | Warning; impact | 16 |
+| `yellow` | `#FFCC33` | Caution (still used for the burn, see C7) | 14 |
+| `off` | `#2B2330` | Unlit segments, empty bar background, quiet alert block | 12 |
+| `gold` | `#F0B030` | Illumination: sun, day/night | 6 |
+| `steel` | `#8899CC` | Chrome: APPROACH and LINK sidebar blocks; night text | 5 |
+| `orange` | `#FF9900` | Chrome: UT block, bottom elbow; data: in-atmosphere trajectory | 4 |
+| `planet` | `#1E2240` | Body fill in plots | 3 |
+| `white` | `#F5ECE0` | Reference tick on a bar (attitude-error target) | 2 |
+| `relief` | `#2E3470` | Terrain relief under the trajectory | 1 |
+| `peach` | `#FF8866` | Unused. Candidate for commanded actions (C7) | 0 |
+| `hair` | `#3A2F3A` | Unused. Hairlines and grid in the study layer | 0 |
+| `purple` | `#8F6A9A` | Unused. Spare chrome colour | 0 |
+| `fill` | `#4A4450` | Unused. Spare neutral (for example, inactive button body) | 0 |
 
 ---
 
 ## Changelog
 
+- **v0.3 (2026-09-28):** principle 5 (read at a glance, reward study); R5 value in context; section 4b readout vocabulary and salience layers; C7 adopted (burns get their own colour, hue open); T2 scope adopted as the user phrased it; C5 put back in order; Appendix A full palette; Tufte and Few added to sources.
 - **v0.2 (2026-09-28):** canon screenshots from the user (DS9 medical panel, runabout nav panel, engineering rendering, DS9 dot matrix, TNG transporter). Added L1a two frame weights, L9 area earns its keep, inset form under L6, C6 frame vs data colours, C7 burn colour (open), gold in the colour table, T2 scope, the canon form of R3, and section 10 canon vocabulary.
 - **v0.1 (2026-09-28):** first draft, from the KSP Ops panel work, the Garmin-to-LCARS mockups, and the user's notes on tapes (R1), mode changes (L4) and insets (L6).
