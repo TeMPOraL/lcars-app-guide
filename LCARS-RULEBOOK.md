@@ -2,7 +2,7 @@
 
 A design language for working displays that look like they belong on the show and that you can actually fly by. It was worked out on the KSP Ops panel (`static/ops.js`) and is meant to carry over to other displays, starting with Home Assistant.
 
-**Status: draft v0.1 (2026-09-28).** Rules will change as they are tried on real screens. Each rule is marked:
+**Status: draft v0.2 (2026-09-28).** Rules will change as they are tried on real screens. Each rule is marked:
 
 - **[ADOPTED]** — decided by the user, or proven on the Ops panel and approved.
 - **[PROPOSED]** — drawn from the sources below or from Claude's judgement, not yet judged against a real example. Treat as a strong default, not law.
@@ -29,6 +29,9 @@ Every rule below serves one or more of these. If a rule ever works against them,
 *Why:* canon look; closed boxes around every value are the most "not LCARS" thing a screen can do, and they add ink without data.
 *Seen in:* Ops panel frame; the Garmin-to-LCARS mockups removed every tile border.
 
+**L1a [PROPOSED] Two frame weights.** Thick chrome (sidebar, elbows, header bars) structures the screen. Thin-line frames (1–3 px, rounded, open or bracket-shaped) group detail inside a section: an inset, a set of traces, a map. Thin frames never replace the chrome, and chrome is never used for small groupings.
+*Why:* canon does exactly this. The TNG/DS9 medical panel holds each waveform in a thin bracketed tray; the transporter and engineering panels put maps in small thin-line sub-frames inside the thick frame.
+
 **L2 [ADOPTED] Critical data at the operator's natural eye line.** Rank sections by how often and how urgently they are read, and place them by physical sight lines, not by screen order. Know where the display sits relative to the operator and the other screens.
 *Why:* principle 3; eye travel costs time and attention.
 *Seen in:* the portrait monitor sits left of the game screen, so FLIGHT sits at the game screen's eye line (portrait y ≈ 1294 of 2560).
@@ -52,6 +55,7 @@ Every rule below serves one or more of these. If a rule ever works against them,
 - the parent's own view stays in its place and form.
 *Why:* an inset adds detail the main view can't show at its scale, without taking the view away. It respects L3 in spirit: nothing the operator relies on moves.
 *Seen in:* the atmospheric-pass inset. It appears when a periapsis dips into the atmosphere and the main view is too coarse to show it. While it shows, the main view's ATM IN/OUT labels are suppressed, because the inset table carries them.
+*Form [PROPOSED]:* an inset uses a thin-line sub-frame (L1a), open on at least one side, and may carry one large key number as its caption, as canon sub-panels do (the small star maps with a big number under them). Its position should avoid the data it would cover; a fixed corner is acceptable only if the parent's data can never be there.
 
 **L7 [ADOPTED] Show the relevant part, not everything.** Zoom plots to the part that matters now. Don't draw the whole object when only a small part carries information.
 *Why:* a whole-planet orbit view spends all its pixels on the planet and none on the trajectory.
@@ -59,6 +63,10 @@ Every rule below serves one or more of these. If a rule ever works against them,
 
 **L8 [ADOPTED] Judge scale on the real screen.** Sizes, weights and densities are judged at the real viewing distance on the real hardware, not in a preview window.
 *Why:* big elements that look right in a preview feel oversized on a 27" portrait monitor at arm's length.
+
+**L9 [ADOPTED] A graphic earns its area.** The space an element takes should be proportional to the information it carries, not to the box it was given. A symbol that carries one number (a direction) should be about the size of that number, not a large, mostly empty drawing.
+- Labels and values sit outside a glyph when their length can vary, so a long value never has to squeeze inside a shape.
+*Why:* the user's verdict on the weather mockup: a large wind rose was 90% empty space for one direction and one speed.
 
 ---
 
@@ -81,8 +89,9 @@ Every rule below serves one or more of these. If a rule ever works against them,
 | Sky `#99CCFF` | `sky` | Planned or predicted: post-burn orbit, forecast values |
 | Blue `#9999FF` | `blue` | Fixed references: atmosphere top, circular-orbit speed, scale frames |
 | Lilac `#CC99CC` | `lilac` | Labels and scales |
-| Yellow `#FFCC33` | `yellow` | Caution; also the node/burn itself |
+| Yellow `#FFCC33` | `yellow` | Caution; currently also the node/burn itself (see C7) |
 | Red `#FF5555` | `red` | Warning; impact |
+| Gold `#F0B030` | `gold` | Illumination: sun direction, day/night, terminator [PROPOSED; already used on the panel] |
 | Grey `#6E5E6E` | `dim` | Disabled, no data, not applicable |
 | Dark `#2B2330` | `off` | Unlit segments, empty bar background |
 
@@ -92,6 +101,12 @@ A new element takes the colour of the thing it belongs to. If it belongs to the 
 **C4 [PROPOSED] Colour is never the only carrier.** Anything conveyed by colour is also conveyed by shape, position, line style or a word.
 *Why:* colour vision varies and lighting changes; aviation guidance requires redundant coding for critical information.
 *Seen in:* post-burn path is sky *and* dashed; caution band is yellow *and* reads CAUTION.
+
+**C6 [PROPOSED] Frame colours group; data colours mean.** The chrome (sidebar blocks, header bars, elbows, buttons) uses the pastel palette for grouping and rhythm only: neighbouring blocks differ so the eye can separate them, and a family of related controls shares a colour. Chrome colours carry no data meaning, so a blue sidebar block does *not* mean "fixed reference". The one exception: a chrome block may take the caution or warning colour to show that its section has an active alert (A2).
+*Why:* in every canon example the block colours follow grouping and visual rhythm, not a legend (the engineering rendering alternates yellow, blue and cream rows; the runabout buttons come in colour families). Data colours (C3) apply only to data marks: lines, markers, values, bars.
+*Open detail:* canon also turns whole panels red during red alert. A whole-screen shift for a WARNING could be a canon-faithful escalation, if it stays rare (A5).
+
+**C7 [OPEN] Burn colour.** Yellow is both the caution colour and the identity of the burn (node marker, burn arc, BURN section). A real caution in that area then doesn't stand out. Options: give burns their own colour (peach `#FF8866` is in the palette and unused), or keep yellow and accept the overlap.
 
 **C5 [OPEN] Day and night palettes.** A wall display in a bedroom or hallway at night may need a dimmed palette, as ship bridges use day, dusk and night modes. Not needed for the KSP panel.
 
@@ -104,6 +119,7 @@ A new element takes the colour of the thing it belongs to. If it belongs to the 
 **T2 [ADOPTED] Units go in the label, not in the value.** Write "MAX q · KPA" over a column of bare numbers, using the `LABEL · UNIT` form everywhere.
 *Why:* frees width for the numbers (large values no longer overflow) and removes repeated ink.
 *Seen in:* the pass table; the tape headers ("ALTITUDE · KM").
+*Scope [PROPOSED]:* required for columns, tables and repeated values. A large standalone readout may keep a small unit after the value ("405.2 M/S"), since there the unit costs no width. The Ops panel readouts currently do this.
 
 **T3 [ADOPTED] Don't show digits that can't be read.** Numbers that change faster than about twice a second blur into noise. Either update the text at about 2 Hz or show the quantity as a graphic (tape, bar, trend) and keep the number slow.
 *Why:* 50 Hz text updates were unreadable on the real panel.
@@ -139,6 +155,7 @@ Starting guide (a default, not a law):
 
 **R3 [PROPOSED] Mark ranges and targets on the scale, don't colour the whole scale.** Threshold zones are shown as ticks or brackets. The bar itself only changes colour when the value is actually in the caution or warning zone. Avoid permanent red/yellow/green strips under a normal value.
 *Why:* C2 salience budget. A permanently coloured scale shouts even when all is well.
+*Canon form:* the medical panel's level bars light green, then yellow, then red along their length. The zone colour appears only on *lit* segments, so the bar turns red only when the value actually reaches the red zone. Use this form when zones matter; unlit segments stay dark.
 
 **R4 [PROPOSED] Canon tape and bar detail is encouraged when it carries data.** Range brackets, top and bottom triangle bugs, and bracketed groups are all part of the canon vocabulary. Use them freely when each one carries a value or a limit.
 *Why:* the user's note; much of this vocabulary likely came to LCARS from real instruments, and it's data-dense.
@@ -216,6 +233,27 @@ Starting guide (a default, not a law):
 
 ---
 
+## 10. Canon vocabulary
+
+Elements seen on screen, with the job each one can do. These are a vocabulary, not templates: take the idea behind an element, not its exact shape. Every element used must still carry data (principle 1).
+
+| Element | Seen in | Job it can do |
+|---|---|---|
+| **Data row:** pill end-cap, label block, large number, thin bar | Engineering rendering (RCT CHAMBER 422, WARP COILS 10) | A named value that must be read at a glance. The end-cap marks where a row starts; the thin bar can carry a status colour. |
+| **Dense number table** with a title line above and a summary line below | Runabout nav (MASTER SYSTEMS STATUS / SYSTEMS OPERATIONAL STATUS 238) | Many values read by searching, like `top`. Body text small and quiet, with only the cells that matter highlighted in colour (C2). The summary line gives the one number that matters. |
+| **Status dots between table columns** | Engineering rendering | Per-row state in a table (running, stopped, fault) without spending a column of words. |
+| **Dot matrix** | DS9 panel | Many binary states at once: per-cell battery balance, per-room occupancy, per-stage engine state. |
+| **Thin-line sub-frame with a map and a large caption number** | Engineering rendering, TNG transporter | Insets (L6, L1a): a local picture plus its key number. |
+| **Map with a grid and corner-bracket reticle** | Runabout nav | Position and selection. The grid gives scale; brackets mark the selected or target object without covering it. |
+| **Vertical level bars with a column of dots as the scale** | TNG transporter | Several comparable levels side by side. The dots are the tick marks, and they cost almost no ink. |
+| **Coloured cap at the foot of a bar** | TNG transporter | Per-channel state or identity beneath a level bar. |
+| **Stacked traces in bracketed trays** | Medical panel | Several waveforms or time series compared on one time axis, each in its own lane. |
+| **Zone-coloured lit segments** (green, yellow, red) | Medical panel | Level against thresholds (R3 canon form). |
+| **Cross-shaped direction pad in a circle** | Runabout nav | Directional control (K rules). |
+| **Pill buttons in colour families, numbers right-aligned** | Runabout nav, engineering rendering | Buttons carrying a value or a code; colour family = group (C6). |
+
+---
+
 ## Case studies
 
 - **USS John S. McCain collision (2017).** Steering control was moved between consoles without the helm crew fully realising it, on a touchscreen control system that US investigators criticised; the Navy later went back to physical throttles. Lesson for L4/L5: a function or control that changes place or owner without a clear, persistent indication is dangerous.
@@ -242,4 +280,5 @@ None of these has been read for this rulebook yet; they are the list for future 
 
 ## Changelog
 
+- **v0.2 (2026-09-28):** canon screenshots from the user (DS9 medical panel, runabout nav panel, engineering rendering, DS9 dot matrix, TNG transporter). Added L1a two frame weights, L9 area earns its keep, inset form under L6, C6 frame vs data colours, C7 burn colour (open), gold in the colour table, T2 scope, the canon form of R3, and section 10 canon vocabulary.
 - **v0.1 (2026-09-28):** first draft, from the KSP Ops panel work, the Garmin-to-LCARS mockups, and the user's notes on tapes (R1), mode changes (L4) and insets (L6).
