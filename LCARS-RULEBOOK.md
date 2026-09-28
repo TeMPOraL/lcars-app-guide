@@ -12,7 +12,7 @@ Each rule has a statement, a reason (**Why**), and where it shows up (**Seen in*
 
 ---
 
-## Glossary [PROPOSED]
+## Glossary [ADOPTED 2026-09-28]
 
 Terms as aviation and control-room practice use them (from memory of 14 CFR 25.1322 / AC 25.1322-1, ISA-18.2 and NUREG-0700; check before citing).
 
@@ -20,7 +20,8 @@ Terms as aviation and control-room practice use them (from memory of 14 CFR 25.1
 - **Caution** (yellow): needs attention now, action *soon*. There is time to think, check and plan. *Examples:* ΔV short of the planned burn; battery below reserve with a peak tariff coming.
 - **Advisory** (blue here): awareness only. It may need action later, or none. *Example:* temperature close to the dew point.
 - **Status or memo** (no alert colour): plain information about a normal but notable configuration. *Examples:* T-COMP ×4; HVAC idle.
-- The test for any alert: *what should the operator do, and by when?* If the answer is "nothing", it isn't an alert (ISA-18.2: every alarm needs a defined operator response). The time available sets the level, not how bad the underlying event sounds.
+- The test for any alert: *what is the honest answer to "what do I do, and by when?"* If the answer is "nothing", it isn't an alert (ISA-18.2: every alarm needs a defined operator response). The response doesn't always have to be written down, but the question must have an honest answer. The time available sets the level, not how bad the underlying event sounds.
+- Apply the levels honestly, not by how important a topic feels. A pending software update is status. A pending *security* update is a caution by default, not a warning, however security-minded one is; it becomes a warning only when waiting would actually make things worse right now (say, an actively exploited hole on an exposed service). A grid outage with the battery taking over is a caution; it becomes a warning only when the runtime left is too short to act.
 - **Nominal:** engineering usage, "as designed, as planned": every value within its expected range, and nothing needs attention. It does not mean "minimal". **Off-nominal** means any deviation from plan, alarmed or not.
 - **Critical values (critical readouts):** the values the operator must monitor to stay safe or make the current decision, such as altitude, vertical speed and time to impact during descent, or state of charge and grid status for a house on battery. They depend on the phase of operation. They get the glance layer and the best position (L2), whether or not anything is wrong. (Some alarm systems use CRITICAL as an alarm level; this rulebook doesn't, to avoid the double meaning.)
 
@@ -120,6 +121,9 @@ A new element takes the colour of the thing it belongs to. If it belongs to the 
 *Seen in:* post-burn path is sky *and* dashed; caution band is yellow *and* reads CAUTION.
 
 **C5 [OPEN] Day and night palettes.** A wall display in a bedroom or hallway at night may need a dimmed palette, as ship bridges use day, dusk and night modes. Not needed for the KSP panel.
+
+**C5a [ADOPTED] Rest quiet, wake on attention.** A display that is mostly glanced at rests in a quiet treatment: dark or muted frame, readouts fully legible (plate 1b, row D). When the operator approaches or operates it, it wakes to the full LCARS treatment. An alert brightens the alert elements whatever the state. The glance readouts must stay readable at rest, since at rest they are the whole point of the display.
+*Open:* which full treatment to wake to, canon-bright A or muted B (plate 1b). The user worries A may be too tiring for a display looked at for long, and will play-test both on the KSP panel.
 
 **C6 [PROPOSED] Frame colours group; data colours mean.** The chrome (sidebar blocks, header bars, elbows, buttons) uses the pastel palette for grouping and rhythm only: neighbouring blocks differ so the eye can separate them, and a family of related controls shares a colour. Chrome colours carry no data meaning, so a blue sidebar block does *not* mean "fixed reference". The one exception: a chrome block may take the caution or warning colour to show that its section has an active alert (A2).
 *Why:* in every canon example the block colours follow grouping and visual rhythm, not a legend (the engineering rendering alternates yellow, blue and cream rows; the runabout buttons come in colour families). Data colours (C3) apply only to data marks: lines, markers, values, bars.
