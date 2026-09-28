@@ -12,6 +12,20 @@ Each rule has a statement, a reason (**Why**), and where it shows up (**Seen in*
 
 ---
 
+## Glossary [PROPOSED]
+
+Terms as aviation and control-room practice use them (from memory of 14 CFR 25.1322 / AC 25.1322-1, ISA-18.2 and NUREG-0700; check before citing).
+
+- **Warning** (red): a condition that needs the operator's attention *and action now*. Delay makes things worse or unrecoverable. *Examples:* terrain impact in under 30 s; smoke detected.
+- **Caution** (yellow): needs attention now, action *soon*. There is time to think, check and plan. *Examples:* ΔV short of the planned burn; battery below reserve with a peak tariff coming.
+- **Advisory** (blue here): awareness only. It may need action later, or none. *Example:* temperature close to the dew point.
+- **Status or memo** (no alert colour): plain information about a normal but notable configuration. *Examples:* T-COMP ×4; HVAC idle.
+- The test for any alert: *what should the operator do, and by when?* If the answer is "nothing", it isn't an alert (ISA-18.2: every alarm needs a defined operator response). The time available sets the level, not how bad the underlying event sounds.
+- **Nominal:** engineering usage, "as designed, as planned": every value within its expected range, and nothing needs attention. It does not mean "minimal". **Off-nominal** means any deviation from plan, alarmed or not.
+- **Critical values (critical readouts):** the values the operator must monitor to stay safe or make the current decision, such as altitude, vertical speed and time to impact during descent, or state of charge and grid status for a house on battery. They depend on the phase of operation. They get the glance layer and the best position (L2), whether or not anything is wrong. (Some alarm systems use CRITICAL as an alarm level; this rulebook doesn't, to avoid the double meaning.)
+
+---
+
 ## 0. The principles
 
 Every rule below serves one or more of these. If a rule ever works against them, the principle wins. Principles 1–4 are adopted; principle 5 is the user's stated direction, still being worked into rules.
