@@ -41,6 +41,22 @@ Five principles [RULEBOOK]:
 the upright part down the left, bottom elbow and footer bar. Sections inside are separated by
 rules and gaps. No boxes around items, no tiles, no closed frames.
 
+**Build the header and footer as rails** [PRACTICE, JSON Viewer, 2026-12-05].
+Start at the left elbow, carry its arm all the way across, and round the free right end once.
+Slice that bar into the required readouts and controls with straight cuts at the frame gap.
+Align the free ends. The last control can carry the cap. A filename can interrupt the fill
+just before it. Set the filename in Antonio capitals and center the visible letters vertically. In the JSON viewer, the font size is two thirds of the rail height. Preserve the actual filename for file operations.
+
+JSON viewer example (the equals signs indicate filled rail):
+
+```text
+//== JSON =  = POINTER /casts/0 =  PROFILE.JSON  =)
+\\=== VIEW =  == PLOTS =  == SEARCH =  == LINKS =  == EDIT RULE =)
+```
+
+Match the POINTER label to JSON in size and weight. Choose labels to suit the screen.
+On small displays shorten the elbow arm first and let a long pointer scroll within its segment.
+
 **Each part of the frame has a job** [SAID 2026-11-26, PRACTICE]:
 
 | Part | Job | Tricorder | MD Viewer |
@@ -148,16 +164,16 @@ the colour (blue: `#2B2B47`). Lit: solid colour, black label. Disabled: `off` bo
 
 ## 5. Controls
 
-**Round ends mean "this takes a press"; rectangles are information** [PROPOSED K7, used
-throughout]. A readout is never secretly a button.
+**Round ends identify freestanding controls** [PROPOSED K7]. A readout is never secretly a
+button. A control integrated into a frame rail follows the shape of the rail in section 2.
 
 Shape rules, all [SAID 2026-11-26] after the owner marked up screenshots:
 
 - **A pill is at least twice as long as it is high.** Where the room is narrow it gets **lower,
   not rounder**. No circles, no squat ovals: they "[break] with good LCARS aesthetic in trivial
   ways that are jarring and have no functional benefit".
-- **Controls that only exist side by side are one bar cut into parts**, rounded at the two
-  outer ends only. Each part stays clearly longer than high (at least 1.5 to 1).
+- **Freestanding controls that only exist side by side are one bar cut into parts**, rounded
+  at the two outer ends only. Each part stays clearly longer than high (at least 1.5 to 1).
 - **A selector between views must not look like the on/off pills beside it.** A choice shows
   every option, the current one lit [PROPOSED K8].
 - **Buttons stand on the bottom edge of their panel.** Never pushed up against a dividing bar.
@@ -168,6 +184,8 @@ Shape rules, all [SAID 2026-11-26] after the owner marked up screenshots:
 
 Other rules:
 
+- **Controls embedded in the footer share the rail** [SAID 2026-12-05, JSON Viewer].
+  Interior controls have square edges. Put the terminal curve on the free end of the whole rail.
 - **The main action has one place in every posture** and is obvious enough to hit half-blind
   [SAID 2026-11-26]. In Tricorder: bottom right, and a hardware key does the same.
 - **It appears only where it applies** [SAID 2026-11-26: "Scan tap is fine"], not on every page.
@@ -297,7 +315,9 @@ Faults that cost a round each, so check for them:
 1. All four postures drawn, and looked at.
 2. Every frame block says something; no heading repeats a lit control.
 3. Every colour on the screen is in the table of section 3 with that meaning. No yellow or red outside caution and warning. No green.
-4. Every pressable thing has round ends; nothing rectangular is pressable; no pill shorter than twice its height.
+4. Trace each rail from its elbow to its free end. Interior cuts are square and evenly spaced.
+   The rounded cap belongs at the outer tip. Freestanding control groups share rounded outer ends.
+   Each pill is at least twice as long as it is high.
 5. Controls in a group are the same size and on one grid; none pushed against a bar.
 6. Every label is a short accurate term, none invented, none softened, none a sentence.
 7. Nothing covers the primary content except marks that belong on it.
