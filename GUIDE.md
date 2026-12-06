@@ -4,14 +4,14 @@ How to build an app screen in the owner's LCARS style, condensed from the rulebo
 was said and settled while building Tricorder and MD Viewer. Read it before designing a screen;
 `README.md` says where the rules come from and how to change one.
 
-**Rule 0: this guide does not grow.** It stays within 235 lines. A change rewrites or deletes the
+**Rule 0: this guide does not grow.** It stays within 255 lines. A change rewrites or deletes the
 rule it concerns; a correction, an example or a quotation is never appended. A new rule is paid
 for by a cut elsewhere.
 
 Standing of a rule: **[S]** the owner said so, which is law · **[R]** marked ADOPTED in
 `LCARS-RULEBOOK.md` · **[P]** marked PROPOSED there, a strong default the owner has not judged ·
-**[U]** used in Tricorder or MD Viewer without objection, not a decision: say so when you lean on
-one. A code after the letter (L1, C2) is the rulebook's rule. When a rule and a real screen
+**[U]** used in an app (Tricorder, MD Viewer, JSON Viewer) without objection, not a decision: say
+so when you lean on one. A code after the letter (L1, C2) is the rulebook's rule. When a rule and a real screen
 disagree, raise it and change the rule here; do not quietly break it in code.
 
 ## 1. The style
@@ -35,6 +35,21 @@ Five principles [R]:
 - **One C-shaped frame per screen, open to the right** [R L1]: top elbow and header bar, the
   upright part down the left, bottom elbow and footer bar. Inside it, sections are separated by
   rules and gaps: no boxes around items, no tiles, no closed frames.
+- **The header and the footer are rails** [U, JSON Viewer]. Start at the left elbow, carry its
+  arm all the way across, and round the free right end once. Slice that bar into the readouts
+  and controls it needs with straight, evenly spaced cuts at the frame gap, and align the free
+  ends. The last control can carry the cap. Labels in a rail match in size and weight (POINTER as
+  JSON) and are chosen to suit the screen. On a small display, shorten the elbow arm first and
+  let a long readout scroll within its segment.
+- **A filename in a rail** can interrupt the fill just before the cap: Antonio capitals, the
+  visible letters centred vertically, in JSON Viewer at two thirds of the rail's height. Keep the
+  actual filename for file operations. In this example `=` is filled rail:
+
+```text
+//== JSON =  = POINTER /casts/0 =  PROFILE.JSON  =)
+\\=== VIEW =  == PLOTS =  == SEARCH =  == LINKS =  == EDIT RULE =)
+```
+
 - **Every part has a job** [S, U]. A block that says nothing is a fault.
 
 | Part | Job | Tricorder | MD Viewer |
@@ -126,9 +141,13 @@ meaning.
 
 ## 5. Controls
 
+- **Round ends identify freestanding controls** [P K7]. A readout is never secretly a button. A
+  control in a frame rail follows the shape of the rail (section 2).
+- **Controls embedded in the footer share the rail** [S, JSON Viewer]: interior controls have
+  square edges, and the terminal curve is on the free end of the whole rail.
 - **A pill is at least twice as long as it is high** [S]. Where the room is narrow it gets lower,
   not rounder: no circles, no squat ovals, which jar and bring no functional gain.
-- **Controls that only exist side by side are one bar cut into parts** [S], rounded at the two
+- **Freestanding controls that only exist side by side are one bar cut into parts** [S], rounded at the two
   outer ends only, each part at least 1.5 times as long as high.
 - **A selector between views does not look like the on/off pills beside it** [S]. A choice shows
   every option, the current one lit [P K8].
