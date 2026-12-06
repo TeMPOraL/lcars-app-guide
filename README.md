@@ -24,7 +24,7 @@ disagreement belongs in `OPEN.md` until the rulebook catches up.
 
 | Source | What it gave |
 |---|---|
-| `E:\ClaudeKSP\lcars\LCARS-RULEBOOK.md` v0.4 | Principles, palette meanings, alert levels, rule ids (L1, C2, K7, ...) |
+| `E:\ClaudeKSP\lcars\LCARS-RULEBOOK.md` v0.4 | Principles, palette meanings, alert levels, rule ids (L1, C2, K3, ...) |
 | `E:\ClaudeProjects\tricorder\docs\LCARS-BRIEF.md` | The rulebook read for a phone; the owner's review of the first mock-ups |
 | `E:\ClaudeProjects\tricorder\HANDOVER.md` | The owner's words on layout, buttons, colour, labels, mock-ups (2026-11-25 to 11-29) |
 | `E:\ClaudeProjects\tricorder\app\src\main\java\app\tricorder\ui\` | The frame as built and used: `Lcars.kt`, `Arrangement.kt`, `ChromeView.kt` |
@@ -50,8 +50,8 @@ sizes.
 2. If the guide is wrong or silent and the owner has not decided, note it in `OPEN.md`: the
    date, the app, what happened.
 3. When the owner decides, rewrite the rule where it stands in `GUIDE.md` (and the token files
-   if a number changed), mark it [S], and take the note out of `OPEN.md`. The guide's rule 0
-   holds: nothing is appended, and the guide stays within its size. What it said before is in git.
+   if a number changed), mark it [S], and take the note out of `OPEN.md`. Nothing is appended as
+   a correction, an example or a quotation. What it said before is in git.
 4. Commit with what changed and why. Apps pick the change up the next time they are touched;
    note in the commit which apps still carry the old value.
 

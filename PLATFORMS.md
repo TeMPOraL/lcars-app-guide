@@ -1,8 +1,7 @@
 # Platform and device specifics
 
 What holds only on one device or platform. General rules are in `GUIDE.md` and are not repeated
-here; the standing tags are the guide's. Rule 0 holds here as well: this file stays within 55
-lines, and a change rewrites or deletes.
+here; the standing tags are the guide's.
 
 ## The Fold
 

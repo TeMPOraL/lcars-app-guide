@@ -5,10 +5,6 @@ was said and settled while building Tricorder and MD Viewer. Read it before desi
 `README.md` says where the rules come from and how to change one. What holds only on one device or
 platform is in `PLATFORMS.md`.
 
-**Rule 0: this guide does not grow.** It stays within 230 lines. A change rewrites or deletes the
-rule it concerns; a correction, an example or a quotation is never appended. A new rule is paid
-for by a cut elsewhere.
-
 Standing of a rule: **[S]** the owner said so, which is law · **[R]** marked ADOPTED in
 `LCARS-RULEBOOK.md` · **[P]** marked PROPOSED there, a strong default the owner has not judged ·
 **[U]** used in an app (Tricorder, MD Viewer, JSON Viewer) without objection, not a decision: say
@@ -129,8 +125,6 @@ meaning.
 
 ## 5. Controls
 
-- **Round ends identify freestanding controls** [P K7]. A readout is never secretly a button. A
-  control in a frame rail follows the shape of the rail (section 2).
 - **Controls embedded in the footer share the rail** [S, JSON Viewer]: interior controls have
   square edges, and the terminal curve is on the free end of the whole rail.
 - **A pill is at least twice as long as it is high** [S]. Where the room is narrow it gets lower,
