@@ -2,9 +2,10 @@
 
 How to build an app screen in the owner's LCARS style, condensed from the rulebook and from what
 was said and settled while building Tricorder and MD Viewer. Read it before designing a screen;
-`README.md` says where the rules come from and how to change one.
+`README.md` says where the rules come from and how to change one. What holds only on one device or
+platform is in `PLATFORMS.md`.
 
-**Rule 0: this guide does not grow.** It stays within 255 lines. A change rewrites or deletes the
+**Rule 0: this guide does not grow.** It stays within 230 lines. A change rewrites or deletes the
 rule it concerns; a correction, an example or a quotation is never appended. A new rule is paid
 for by a cut elsewhere.
 
@@ -40,7 +41,7 @@ Five principles [R]:
   and controls it needs with straight, evenly spaced cuts at the frame gap, and align the free
   ends. The last control can carry the cap. Labels in a rail match in size and weight (POINTER as
   JSON) and are chosen to suit the screen. On a small display, shorten the elbow arm first and
-  let a long readout scroll within its segment.
+  let a long readout (the pointer) scroll within its segment.
 - **A filename in a rail** can interrupt the fill just before the cap: Antonio capitals, the
   visible letters centred vertically, in JSON Viewer at two thirds of the rail's height. Keep the
   actual filename for file operations. In this example `=` is filled rail:
@@ -62,24 +63,14 @@ Five principles [R]:
 - **A heading does not repeat what a lit control already says**; it carries useful information [S].
 - **A block that selects a view keeps the frame colour** [S]. It takes a colour only for an
   alert; unavailable, it is shaded like any disabled control. The view in use has an orange bar
-  beside its block: 8 dp wide (6 on the cover display), one gap to the block's right, as tall as
-  the block, full orange in DAY and NIGHT.
-- **Sizes** in dp (CSS px on the phone), two sets taken from the approved KSP Ops panel and
-  scaled [U; the owner used both]. Ready to copy: `tokens/lcars-tokens.css`, `tokens/Arrangement.kt`.
-
-| | Sidebar | Header | Footer | Outer radius | Inner radius | Gap | Frame to content | Open edge | Bars to content |
-|---|---|---|---|---|---|---|---|---|---|
-| Inner display | 110 | 52 | 47 | 80 | 33 | 6 | 29 | 12 | 12 |
-| Cover display | 77 | 36 | 40 | 56 | 23 | 4 | 14 | 12 | 8 |
-
+  beside its block: one gap to the block's right, as tall as the block, full orange in DAY and
+  NIGHT. Its width is with the frame sizes.
+- **Frame sizes** come as one set per display, in `PLATFORMS.md`.
 - **The elbow** is a block with the outer radius on one corner and a black cut with the inner
   radius; the outer radius is larger than the bar is high. Draw the frame under the content, so
   the cut never covers anything.
 - **The left frame takes a lot of width; where the screen is narrow, the content gets it** [S].
-  Tricorder, folded upright: the picture takes the full width and the sidebar begins under it,
-  divided from it by a frame bar that the sidebar's own elbow runs into. MD Viewer, folded
-  upright: the upright part thins to an 18 dp rail, shown but not pressed [U]. A frame on the
-  right may suit some screens: offer it as a setting [S]; built in neither app.
+  A frame on the right may suit some screens: offer it as a setting [S]; built in neither app.
 - **Dividers and headings are frame bars**, never a thin rule with floating text [S]. Inside a
   panel, a heading is its words followed by a 3 px rule to the edge [R].
 
@@ -130,11 +121,8 @@ meaning.
 - **Text on a frame block sits in its bottom right corner**, black on a lit block [R]. A
   control's label sits there too, at about 0.42 of the control's height.
 - **Labels are lilac, above or left of the value**, and carry a shared unit: `AMBIENT · °C` [R T2].
-- **Sizes are for a normally sighted adult at arm's length**, not for short sight [S]. On the
-  phone: smallest text 17, labels 20, text on blocks 19 (cover) or 24 (inner), a value read at a
-  glance 96 to 110.
-- **dp, not sp, in a drawn layout** [U]: it is computed from the screen and must not reflow with
-  the system's font scale.
+- **Sizes are for a normally sighted adult at arm's length**, not for short sight [S]. The
+  numbers are per device.
 - **Long text is the exception** [U, MD Viewer]: the system's sans in a warm white (`#E9E1D6`),
   mixed case, sized by the reader; code in a monospace face with box-drawing characters.
   Headings stay Antonio capitals; code inside a heading keeps its letters.
@@ -147,15 +135,14 @@ meaning.
   square edges, and the terminal curve is on the free end of the whole rail.
 - **A pill is at least twice as long as it is high** [S]. Where the room is narrow it gets lower,
   not rounder: no circles, no squat ovals, which jar and bring no functional gain.
-- **Freestanding controls that only exist side by side are one bar cut into parts** [S], rounded at the two
-  outer ends only, each part at least 1.5 times as long as high.
+- **Freestanding controls that only exist side by side are one bar cut into parts** [S],
+  rounded at the two outer ends only, each part at least 1.5 times as long as high.
 - **A selector between views does not look like the on/off pills beside it** [S]. A choice shows
   every option, the current one lit [P K8].
 - **Buttons stand on the bottom edge of their panel**, never against a dividing bar; a group has
   equal sizes on one grid, in aligned stacks or rows [S].
 - **Do not overindex on accessibility** [S]: the rulebook's 10 mm touch target [P K3] is a guide,
-  not a floor (Tricorder's setup pills are 51 dp high, MD Viewer's footer 48 dp). Name the trade
-  when you make it.
+  not a floor. Name the trade when you make it.
 - **The main action has one place in every posture**, obvious enough to hit half-blind, and
   appears only where it applies, not on every page [S]. In Tricorder: bottom right, and a
   hardware key does the same.
@@ -166,20 +153,13 @@ meaning.
 
 ## 6. Layout
 
-**The Fold is used four ways and all must work** [S], plus upside down (`screenOrientation="fullUser"`).
-
-| Posture | Window · dp | Sizes |
-|---|---|---|
-| Unfolded, on its side | 1161 × 1022 | inner display |
-| Unfolded, upright | 1046 × 1137 | inner display |
-| Folded, upright | 501 × 1145 | cover display; one column |
-| Folded, on its side | 1169 × 477 | cover display; wide and very short |
+Postures and window sizes are per device, in `PLATFORMS.md`.
 
 - **One arrangement per posture, the same order of parts in each** [U], computed as pure geometry
   so it can be tested: nothing overlaps, nothing lies on the frame.
 - **Places are fixed** [R L3]: a quantity is always in the same place and form.
-- **Fold, unfold and turn keep the place and the state** [U]: handle the configuration change
-  instead of restarting, and keep position as "which item", not as pixels.
+- **A change of posture keeps the place and the state** [U]: keep position as "which item", not
+  as pixels.
 - **Fewer words, a strict grid** [S]. Dense text, text running into buttons, crowded pills and
   broken alignment are major faults.
 - **Nothing covers the primary content** [S]: no panels, no info overlays. Marks on it are wanted,
@@ -233,20 +213,16 @@ From the owner's review of Tricorder's timeline [S] and from the rulebook:
 ## 10. How to work
 
 - **Mock-up first for anything that changes how a screen looks** [S]: draw it with the real
-  views or the real page at the four posture sizes, look at the pictures yourself, send them, and
-  put it on the phone only after a yes.
-- **Have a way to draw every posture on the PC** before the phone sees anything: Tricorder
+  views or the real page at every posture size, look at the pictures yourself, send them, and
+  put it on the device only after a yes.
+- **Have a way to draw every posture on the PC** before the device sees anything: Tricorder
   `ScreenRenderTest`, MD Viewer `npm run shots`.
 - **Send pictures as PNG files**; the owner often reads on the phone.
 - **Before showing a screen, check it against every rule here.**
 - **Name a limit you import** [S]: a rule from a skill, a validator or general practice that
   costs the owner something is named in the report with its cost, not silently applied.
-- **One place for the style in each app**: no other file names a colour or a frame size
-  (`ui/Lcars.kt` + `ui/Arrangement.kt`; `styles/1-tokens.css`).
+- **One place for the style in each app**: no other file names a colour or a frame size.
 - **Readable, structured code** [S]: small named units, one job each, a README section on how the
   code is organised.
 - **A local tool works offline and asks for no network permission** [S].
 - **Judge size and density on the real screen** [R L8].
-- **Traps met in MD Viewer**: on an older WebView, a colour variable inside a text mark's style,
-  and two marks on the same text; the first key press lost until the screen is touched; keys
-  ignored while the on-screen keyboard composes a word.

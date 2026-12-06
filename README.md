@@ -3,6 +3,8 @@
 The owner's rules for building LCARS-style app screens, in one place that apps can point to.
 
 - **`GUIDE.md`** is the guide: read it before designing or changing a screen.
+- **`PLATFORMS.md`** holds what is true only of one device or platform (the Fold, Android, the
+  web page): postures, sizes, traps. Nothing general goes there, nothing specific into the guide.
 - **`tokens/`** holds what an app copies to start: colours and frame sizes for a web page
   (`lcars-tokens.css`) and for Android views (`Lcars.kt`, `Arrangement.kt`), and the typeface
   (`Antonio.ttf` with its licence).
