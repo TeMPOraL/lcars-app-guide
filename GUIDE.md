@@ -1,31 +1,28 @@
 # LCARS app guide
 
-How to build an app screen in the owner's LCARS style. Condensed from the rulebook and from what
-was said and settled while building Tricorder and MD Viewer. Read this before designing a screen;
-read `README.md` for where each rule comes from and how to change one.
+How to build an app screen in the owner's LCARS style, condensed from the rulebook and from what
+was said and settled while building Tricorder and MD Viewer. Read it before designing a screen;
+`README.md` says where the rules come from and how to change one.
 
-Every rule carries its standing:
+**Rule 0: this guide does not grow.** It stays within 235 lines. A change rewrites or deletes the
+rule it concerns; a correction, an example or a quotation is never appended. A new rule is paid
+for by a cut elsewhere.
 
-- **[SAID]** the owner's own words or decision, with the date. These are law.
-- **[RULEBOOK]** adopted in `LCARS-RULEBOOK.md` (marked ADOPTED there).
-- **[PROPOSED]** in the rulebook as PROPOSED: a strong default, not yet judged by the owner.
-- **[PRACTICE]** what Tricorder or MD Viewer does and the owner has used without objecting.
-  Not a decision. Say so when you lean on one.
+Standing of a rule: **[S]** the owner said so, which is law · **[R]** marked ADOPTED in
+`LCARS-RULEBOOK.md` · **[P]** marked PROPOSED there, a strong default the owner has not judged ·
+**[U]** used in Tricorder or MD Viewer without objection, not a decision: say so when you lean on
+one. A code after the letter (L1, C2) is the rulebook's rule. When a rule and a real screen
+disagree, raise it and change the rule here; do not quietly break it in code.
 
-When a rule and a real screen disagree, raise it and change the rule here. Do not quietly break
-it in code.
+## 1. The style
 
----
+In the owner's words: "function over form while still recognizably LCARS; basically as much
+dark cockpit / industrial/nuclear control room UX guidelines that apply, at least spiritually +
+every pixel (metaphorically, not strictly) serves a function, no decorative bullshit, while still
+keeping it LCARS enough that it would blend in perfectly on the actual show". And: "don't
+overindex on aerospace".
 
-## 1. What the style is
-
-In the owner's words (2026-11-26): "function over form while still recognizably LCARS; basically
-as much dark cockpit / industrial/nuclear control room UX guidelines that apply, at least
-spiritually + every pixel (metaphorically, not strictly) serves a function, no decorative
-bullshit, while still keeping it LCARS enough that it would blend in perfectly on the actual
-show". And: "don't overindex on aerospace".
-
-Five principles [RULEBOOK]:
+Five principles [R]:
 
 1. **Function over form.** Decoration that carries no information is removed.
 2. **The shape tells the truth.** A picture reads correctly at a glance, with no mental correction.
@@ -33,15 +30,12 @@ Five principles [RULEBOOK]:
 4. **Obviously LCARS.** The look is a constraint the first three work inside, not a coat of paint.
 5. **Read at a glance, reward study.** Detail is welcome if it is quieter than what must be seen first.
 
----
-
 ## 2. The frame
 
-**One C-shaped frame per screen, open to the right** [RULEBOOK L1]: top elbow and header bar,
-the upright part down the left, bottom elbow and footer bar. Sections inside are separated by
-rules and gaps. No boxes around items, no tiles, no closed frames.
-
-**Each part of the frame has a job** [SAID 2026-11-26, PRACTICE]:
+- **One C-shaped frame per screen, open to the right** [R L1]: top elbow and header bar, the
+  upright part down the left, bottom elbow and footer bar. Inside it, sections are separated by
+  rules and gaps: no boxes around items, no tiles, no closed frames.
+- **Every part has a job** [S, U]. A block that says nothing is a fault.
 
 | Part | Job | Tricorder | MD Viewer |
 |---|---|---|---|
@@ -50,49 +44,41 @@ rules and gaps. No boxes around items, no tiles, no closed frames.
 | Upright part | Blocks that select or locate; each carries a state | 01 SCAN READY … 04 LOG STORED | one block per section of the document, as tall as the section is long |
 | Footer | What needs saying, or the main controls | alert band, dark when nothing is wrong | one bar of four controls |
 
-A frame block that says nothing is a fault. So is a heading that repeats what a lit control
-already says: "put some useful info in there instead" [SAID 2026-11-26].
-
-**Sizes**, in dp (CSS px on the phone). Two sets, taken from the approved KSP Ops panel and
-scaled [PRACTICE; the owner used both]:
+- **A heading does not repeat what a lit control already says**; it carries useful information [S].
+- **A block that selects a view keeps the frame colour** [S]. It takes a colour only for an
+  alert; unavailable, it is shaded like any disabled control. The view in use has an orange bar
+  beside its block: 8 dp wide (6 on the cover display), one gap to the block's right, as tall as
+  the block, full orange in DAY and NIGHT.
+- **Sizes** in dp (CSS px on the phone), two sets taken from the approved KSP Ops panel and
+  scaled [U; the owner used both]. Ready to copy: `tokens/lcars-tokens.css`, `tokens/Arrangement.kt`.
 
 | | Sidebar | Header | Footer | Outer radius | Inner radius | Gap | Frame to content | Open edge | Bars to content |
 |---|---|---|---|---|---|---|---|---|---|
 | Inner display | 110 | 52 | 47 | 80 | 33 | 6 | 29 | 12 | 12 |
 | Cover display | 77 | 36 | 40 | 56 | 23 | 4 | 14 | 12 | 8 |
 
-Ready to copy: `tokens/lcars-tokens.css`, `tokens/Arrangement.kt`.
-
-**The elbow**: a block with the outer radius on one corner and a black cut with the inner radius.
-The outer radius is larger than the bar is high. Text in the arm is in the block's bottom right
-corner. Draw the frame under the content, so the black cut never covers anything.
-
-**The left frame "takes a lot"** [SAID 2026-11-26]. Where the screen is narrow, give the width to
-the content:
-
-- Tricorder, folded upright: the picture takes the full width and the sidebar begins under it.
-  The line between them is "just [an] lcars bar and not a raw line plus some text"
-  [SAID 2026-11-26]: a frame bar the sidebar's own elbow runs into.
-- MD Viewer, folded upright: the upright part thins to an 18 dp rail, shown but not pressed
-  [PRACTICE].
-- A frame on the right may suit some screens; offer it as a setting [SAID 2026-11-26; built in neither app].
-
-**Dividers and headings are frame bars**, not thin rules with floating text [SAID 2026-11-26].
-Inside a panel, a heading is its words followed by a 3 px rule to the edge [RULEBOOK].
-
----
+- **The elbow** is a block with the outer radius on one corner and a black cut with the inner
+  radius; the outer radius is larger than the bar is high. Draw the frame under the content, so
+  the cut never covers anything.
+- **The left frame takes a lot of width; where the screen is narrow, the content gets it** [S].
+  Tricorder, folded upright: the picture takes the full width and the sidebar begins under it,
+  divided from it by a frame bar that the sidebar's own elbow runs into. MD Viewer, folded
+  upright: the upright part thins to an 18 dp rail, shown but not pressed [U]. A frame on the
+  right may suit some screens: offer it as a setting [S]; built in neither app.
+- **Dividers and headings are frame bars**, never a thin rule with floating text [S]. Inside a
+  panel, a heading is its words followed by a 3 px rule to the edge [R].
 
 ## 3. Colour
 
-**A colour means one thing everywhere, or it is the one frame colour that means nothing**
-[SAID 2026-11-26, after frame blocks coloured in turn for variety: "annoying rainbow with no
-sense of semantic meaning"].
+**A colour means one thing everywhere, or it is the one frame colour that means nothing** [S];
+frame blocks are never coloured for variety. Every colour on a screen is in this table, with that
+meaning.
 
 | Token | Hex | Means | Never |
 |---|---|---|---|
-| `steel` | `#8899CC` | The frame itself: elbows, bars, a block at rest. Nothing. | data |
+| `steel` | `#8899CC` | The frame itself: elbows, bars, blocks. Nothing. | data |
 | `tan` | `#FFCC99` | What is: measured values, the facts in the header, names in lists | |
-| `orange` | `#FF9900` | Focus: the view in use, where the reader is, the current item, the main action | an alert |
+| `orange` | `#FF9900` | Focus: the bar beside the view in use, where the reader is, the current item, the main action | an alert |
 | `sky` | `#99CCFF` | Asked for but not yet true: a command, a countdown, a prediction. In a document: a link | |
 | `blue` | `#9999FF` | Fixed references and structure; controls and setup | |
 | `lilac` | `#CC99CC` | Labels, units, column heads | |
@@ -104,203 +90,144 @@ sense of semantic meaning"].
 | `white` | `#F5ECE0` | A reference tick; marks on a picture are pure white with a dark halo | |
 | black | `#000000` | Background; text on a lit frame block | |
 
-- **No green for "fine"** [RULEBOOK C2]. When all is well nothing lights up.
-- **Colour is never the only carrier** [PROPOSED C4]: pair it with a word, a shape, a position or a line style.
-- **Do not import a colour-blind palette** [SAID 2026-11-26: "Drop the colour blind requirement"].
-  People or series get a colour each; keep a second carrier (shape, letter) anyway.
-- **Content keeps its information.** A picture uses its full dynamic range and the ramp that
-  shows the most gradients; it is never flattened to fit the palette: that "deletes
-  information" [SAID 2026-11-26].
-- Where a second set of colours is unavoidable (syntax colours, several searches, several
-  people), take them from outside yellow and red, and say in a comment that they are a second set.
-
-**Frame brightness** [PRACTICE; names NIGHT and DAY are the owner's app's]:
-
-- DAY: the colours as given, black text on blocks.
-- NIGHT: a block is its colour mixed 86 % to black, then 55 % toward `off`; text on it is
-  `#A596A5`. Steel becomes `#201D27`, tan `#282024`, orange `#281D1A`. The block in use keeps
-  full orange in its text or tab. Data, alerts and controls do not go through this.
-- Both apps start in NIGHT.
-
-**A control that is available but not lit**: body is its colour mixed 72 % to black, label in
-the colour (blue: `#2B2B47`). Lit: solid colour, black label. Disabled: `off` body, `dim` label.
-
----
+- **No green.** Not for "fine" either [R C2]: when all is well, nothing lights up.
+- **Colour is never the only carrier** [P C4]: pair it with a word, a shape, a position or a line style.
+- **No colour-blind requirement and no colour-blind palette** [S]. People or series get a colour
+  each, with a second carrier (shape, letter) anyway.
+- **A second set of colours**, where unavoidable (syntax colours, several searches, several
+  people), comes from outside yellow and red, and a comment says that it is a second set.
+- **Content keeps its information** [S]: a picture uses its full dynamic range and the ramp that
+  shows the most gradients; it is never flattened to fit the palette.
+- **Frame brightness** [U; DAY and NIGHT are the names in the owner's apps]. DAY: the colours as
+  given, black text on blocks. NIGHT, in which both apps start: a block is its colour mixed 86 %
+  to black, then 55 % toward `off` (steel `#201D27`, tan `#282024`, orange `#281D1A`), and its
+  text is `#A596A5`. Data, alerts, controls and the bar beside the view in use do not go through
+  this.
+- **A control**: available but not lit, a body of its colour mixed 72 % to black with the label
+  in the colour (blue: `#2B2B47`); lit, the solid colour with a black label; disabled, an `off`
+  body with a `dim` label.
 
 ## 4. Type
 
-- **Antonio, capitals, for the frame, labels, values and headings** [RULEBOOK T1]. Weight 700
-  for values and text on blocks, 600 for labels and small print. The font file and its licence
-  are in `tokens/`. Its digits are all one width. It has no arrows or triangles.
-- **Text on a frame block sits in the block's bottom right corner**, black on a lit block [RULEBOOK].
-- **Labels** are lilac, above or left of the value. A shared unit goes into the label:
-  `AMBIENT · °C` [RULEBOOK T2].
-- **Sizes are for a normally sighted adult at arm's length** [SAID 2026-11-26: do not design
-  around short sight]. On the phone: smallest text 17, labels 20, text on blocks 19 (cover) or
-  24 (inner), the one value that matters 96 to 110, with the raw value beside it at half that.
-- **Use dp, not sp**, in a drawn layout: it is computed from the screen and must not reflow with
-  the system's font scale [PRACTICE].
-- **Long text is the exception** [PRACTICE, MD Viewer]: running text is the system's sans in a
-  warm white (`#E9E1D6`), mixed case, sized by the reader. Code is a monospace face with
-  box-drawing characters. Headings stay Antonio capitals; code inside a heading keeps its letters.
-
----
+- **Antonio, capitals, for the frame, labels, values and headings** [R T1]: weight 700 for values
+  and text on blocks, 600 for labels and small print. The font file and its licence are in
+  `tokens/`. Its digits are all one width. It has no arrows or triangles.
+- **Text on a frame block sits in its bottom right corner**, black on a lit block [R]. A
+  control's label sits there too, at about 0.42 of the control's height.
+- **Labels are lilac, above or left of the value**, and carry a shared unit: `AMBIENT · °C` [R T2].
+- **Sizes are for a normally sighted adult at arm's length**, not for short sight [S]. On the
+  phone: smallest text 17, labels 20, text on blocks 19 (cover) or 24 (inner), a value read at a
+  glance 96 to 110.
+- **dp, not sp, in a drawn layout** [U]: it is computed from the screen and must not reflow with
+  the system's font scale.
+- **Long text is the exception** [U, MD Viewer]: the system's sans in a warm white (`#E9E1D6`),
+  mixed case, sized by the reader; code in a monospace face with box-drawing characters.
+  Headings stay Antonio capitals; code inside a heading keeps its letters.
 
 ## 5. Controls
 
-**Round ends mean "this takes a press"; rectangles are information** [PROPOSED K7, used
-throughout]. A readout is never secretly a button.
-
-Shape rules, all [SAID 2026-11-26] after the owner marked up screenshots:
-
-- **A pill is at least twice as long as it is high.** Where the room is narrow it gets **lower,
-  not rounder**. No circles, no squat ovals: they "[break] with good LCARS aesthetic in trivial
-  ways that are jarring and have no functional benefit".
-- **Controls that only exist side by side are one bar cut into parts**, rounded at the two
-  outer ends only. Each part stays clearly longer than high (at least 1.5 to 1).
-- **A selector between views must not look like the on/off pills beside it.** A choice shows
-  every option, the current one lit [PROPOSED K8].
-- **Buttons stand on the bottom edge of their panel.** Never pushed up against a dividing bar.
-- **"A little more consistency"**: equal sizes, one grid, aligned stacks or rows.
-- **"Don't overindex on accessibility."** The rulebook's 10 mm touch target [PROPOSED K3] is a
-  guide, not a floor: Tricorder's setup pills are 51 dp high, MD Viewer's footer 48 dp. Name
-  the trade when you make it.
-
-Other rules:
-
-- **The main action has one place in every posture** and is obvious enough to hit half-blind
-  [SAID 2026-11-26]. In Tricorder: bottom right, and a hardware key does the same.
-- **It appears only where it applies** [SAID 2026-11-26: "Scan tap is fine"], not on every page.
-- **Disabled controls stay in place, shaded** [RULEBOOK K1]; say why in two or three words [PROPOSED K6].
-- **A control acts when the finger lifts while still on it** [PROPOSED K3].
-- **A row in a list that takes a press has a rounded cap at its left end**; the cap is lit
-  orange for the current row [PRACTICE].
-- **Label in the bottom right corner**, about 0.42 of the control's height.
-- **A view changes only when the operator asks** [RULEBOOK L4], and the screen always says which
-  view it is in.
-
----
+- **A pill is at least twice as long as it is high** [S]. Where the room is narrow it gets lower,
+  not rounder: no circles, no squat ovals, which jar and bring no functional gain.
+- **Controls that only exist side by side are one bar cut into parts** [S], rounded at the two
+  outer ends only, each part at least 1.5 times as long as high.
+- **A selector between views does not look like the on/off pills beside it** [S]. A choice shows
+  every option, the current one lit [P K8].
+- **Buttons stand on the bottom edge of their panel**, never against a dividing bar; a group has
+  equal sizes on one grid, in aligned stacks or rows [S].
+- **Do not overindex on accessibility** [S]: the rulebook's 10 mm touch target [P K3] is a guide,
+  not a floor (Tricorder's setup pills are 51 dp high, MD Viewer's footer 48 dp). Name the trade
+  when you make it.
+- **The main action has one place in every posture**, obvious enough to hit half-blind, and
+  appears only where it applies, not on every page [S]. In Tricorder: bottom right, and a
+  hardware key does the same.
+- **A disabled control stays in place, shaded** [R K1], and says why in two or three words [P K6].
+- **A control acts when the finger lifts while still on it** [P K3].
+- **A list row that takes a press has a rounded cap at its left end**, lit orange for the current row [U].
+- **A view changes only when the operator asks** [R L4], and the screen always says which view it is in.
 
 ## 6. Layout
 
-**The Fold is used four ways and all must work** [SAID 2026-11-25/26], plus upside down
-(`screenOrientation="fullUser"`):
+**The Fold is used four ways and all must work** [S], plus upside down (`screenOrientation="fullUser"`).
 
-| Posture | Window · dp | |
+| Posture | Window · dp | Sizes |
 |---|---|---|
-| Unfolded, on its side | 1161 × 1022 | inner display sizes |
-| Unfolded, upright | 1046 × 1137 | inner display sizes |
-| Folded, upright | 501 × 1145 | cover display sizes; one column |
-| Folded, on its side | 1169 × 477 | cover display sizes; wide and very short |
+| Unfolded, on its side | 1161 × 1022 | inner display |
+| Unfolded, upright | 1046 × 1137 | inner display |
+| Folded, upright | 501 × 1145 | cover display; one column |
+| Folded, on its side | 1169 × 477 | cover display; wide and very short |
 
-- **One arrangement per posture, the same order of parts in each** [PRACTICE]. Compute it as
-  pure geometry so it can be tested: nothing overlaps, nothing lies on the frame.
-- **Places are fixed** [RULEBOOK L3]. A quantity is always in the same place and form.
-- **Fold, unfold and turn must not lose the place or the state.** Handle the configuration
-  change instead of restarting; keep position as "which item", not as pixels [PRACTICE].
-- **Fewer words, a strict grid, aligned equal-size controls** [SAID 2026-11-26]. Dense text,
-  text running into buttons, crowded pills and broken alignment are major faults; the owner's
-  words for one such panel: "assembled in Powerpoint by a 5 year old".
-- **Nothing covers the primary content** [SAID 2026-11-26], meaning panels and info overlays.
-  **Marks on it are wanted**: the measured point, minimum and maximum, small print with their
-  values: "dynamically-relevant info exactly where my eye is looking for it". Light marks with
-  a dark halo, so they read on any colour.
-- **A panel opens beside the content on a wide screen and under it on the narrow one**, and
-  takes over a stated area; the primary content never makes way [PRACTICE].
-- **Never show a processed value without the raw one next to it** where the processing is not
-  yet trusted [SAID 2026-11-26]: raw less emphasised, final more.
-- **Empty black is allowed.** A graphic takes the room its information is worth [RULEBOOK L9].
-
----
+- **One arrangement per posture, the same order of parts in each** [U], computed as pure geometry
+  so it can be tested: nothing overlaps, nothing lies on the frame.
+- **Places are fixed** [R L3]: a quantity is always in the same place and form.
+- **Fold, unfold and turn keep the place and the state** [U]: handle the configuration change
+  instead of restarting, and keep position as "which item", not as pixels.
+- **Fewer words, a strict grid** [S]. Dense text, text running into buttons, crowded pills and
+  broken alignment are major faults.
+- **Nothing covers the primary content** [S]: no panels, no info overlays. Marks on it are wanted,
+  information that changes shown where the eye looks for it: the measured point, minimum and
+  maximum, their values in small print; light with a dark halo, so they read on any colour.
+- **A panel opens beside the content on a wide screen and under it on a narrow one** [U], in a
+  stated area; the primary content never makes way.
+- **A processed value that is not yet trusted has the raw one next to it** [S], the raw less
+  emphasised, the final more.
+- **Size and place follow use** [S]. A value is as large as its reading distance and urgency
+  need, and stands with the thing it describes. No number enlarged to give the screen a
+  centrepiece; no row of evenly spaced big numbers. Empty black is allowed [R L9].
 
 ## 7. Words
 
-- **Short, accurate, technical labels.** The owner's summary [SAID 2026-11-27]: "the problem are
-  1) invented terms, and 2) good labels that mean something super specific that you never
-  explained and is not apparent from the UI anywhere".
-- **No invented names** in a label. If a thing has an established name, use it. A name you
-  coined needs the owner's explicit yes before it goes on a screen.
-- **No softened names**: "More than made-up terms I hate inaccurate terms that imply bullshit"
-  [SAID 2026-11-27]. AMBIENT, not ROOM. RAW, not CAMERA READS.
-- **No sentences as labels**; no explanatory text on the screen [RULEBOOK W2]. If it needs a
-  caption, redesign it. The exact meaning of a specific label must be findable in the app.
-- **One word per state, always the same word** [PROPOSED W3]: READY, MEASURING, STORED, NO LINK,
-  NO MATCH.
-- **Sound like the instrument, not like software** [RULEBOOK W1], as far as accuracy allows.
-  Accuracy wins.
-
----
+- **Short, accurate, technical labels** [S]. The two faults: invented terms, and good labels
+  whose very specific meaning is explained nowhere and is not apparent from the screen.
+- **No invented name.** An established name where one exists; a coined one needs the owner's
+  explicit yes before it goes on a screen.
+- **No softened name** [S]: an inaccurate term is worse than a made-up one. AMBIENT, not ROOM;
+  RAW, not CAMERA READS.
+- **No sentences as labels, no explanatory text on the screen** [R W2]: if it needs a caption,
+  redesign it. The exact meaning of a specific label must be findable in the app.
+- **One word per state, always the same word** [P W3]: READY, MEASURING, STORED, NO LINK, NO MATCH.
+- **Sound like the instrument, not like software** [R W1], as far as accuracy allows; accuracy wins.
 
 ## 8. Alerts and honesty
 
-- **Dark cockpit** [RULEBOOK A1]: when nothing is wrong, the alert place is dark and quiet.
-- **Two levels** [RULEBOOK A2]: CAUTION (yellow: attention now, action soon) and WARNING (red:
-  act now or it gets worse). ADVISORY (blue: awareness only) is proposed. The test: what is the
-  honest answer to "what do I do, and by when?" If "nothing", it is not an alert.
-- **An alert says what, how bad and when**, and stays rare [PROPOSED A4, A5]. Almost nothing flashes.
-- **Stale data looks stale; an estimate is marked** (`≈`, EST) [RULEBOOK D1, D2].
-- **Do not draw what is not there** [PROPOSED G3]: a missing thing is a dim word or a small
-  outlined tag (NO FACE FOUND, PICTURE NOT FOUND), never a confident symbol or a hole.
-- **A command and what is are shown apart** until they agree [PROPOSED K4]; an accepted command
-  says so (COPY becomes COPIED).
-
----
+- **Dark cockpit** [R A1]: when nothing is wrong, the alert place is dark and quiet.
+- **Two levels** [R A2]: CAUTION (yellow: attention now, action soon) and WARNING (red: act now or
+  it gets worse); ADVISORY (blue: awareness only) is proposed. If the honest answer to "what do I
+  do, and by when?" is "nothing", it is not an alert.
+- **An alert says what, how bad and when, and stays rare** [P A4, A5]. Almost nothing flashes.
+- **Stale data looks stale; an estimate is marked** (`≈`, EST) [R D1, D2].
+- **Do not draw what is not there** [P G3]: a missing thing is a dim word or a small outlined tag
+  (NO FACE FOUND, PICTURE NOT FOUND), never a confident symbol or a hole.
+- **A command and what is are shown apart until they agree** [P K4]; an accepted command says so
+  (COPY becomes COPIED).
 
 ## 9. Charts
 
-From the Tricorder timeline [SAID 2026-11-26] and the rulebook:
+From the owner's review of Tricorder's timeline [S] and from the rulebook:
 
-- **A scale that stays put**: "jumping autoscaling is jarring and makes comparisons hard".
-  Fixed start range; drag and pinch to change it [also RULEBOOK G1].
+- **A scale that stays put** [also R G1]: a fixed start range, changed by drag and pinch. Jumping
+  autoscaling jars and makes comparison hard.
 - **Comparison first**: several people on one plot, switched on and off, not one at a time.
-- **Subtle hints over chrome**: arrows at the edge for data out of view; bolder lines where the day changes.
-- **Label on the data, no legend** [RULEBOOK G2]. Bars are segmented, not smooth [RULEBOOK R2].
-- **Time runs left to right**: measured solid, one orange line for now, predicted dashed in sky [PROPOSED T6].
-
----
+- **Subtle hints over chrome**: arrows at the edge for data out of view, bolder lines where the day changes.
+- **Label on the data, no legend** [R G2]. Bars are segmented, not smooth [R R2].
+- **Time runs left to right** [P T6]: measured solid, one orange line for now, predicted dashed in sky.
 
 ## 10. How to work
 
-- **Mock-up first for anything that changes how a screen looks** [SAID 2026-11-26]. Draw it
-  with the real views or the real page at the four posture sizes, **look at the pictures
-  yourself**, send them, and put it on the phone only after a yes.
+- **Mock-up first for anything that changes how a screen looks** [S]: draw it with the real
+  views or the real page at the four posture sizes, look at the pictures yourself, send them, and
+  put it on the phone only after a yes.
 - **Have a way to draw every posture on the PC** before the phone sees anything: Tricorder
   `ScreenRenderTest`, MD Viewer `npm run shots`.
 - **Send pictures as PNG files**; the owner often reads on the phone.
-- **Name a limit you import** [SAID 2026-11-26]: a rule from a skill, a validator or general
-  practice that costs the owner something gets named with its cost, not silently applied.
-- **One place for the style** in each app: no other file names a colour or a frame size
+- **Before showing a screen, check it against every rule here.**
+- **Name a limit you import** [S]: a rule from a skill, a validator or general practice that
+  costs the owner something is named in the report with its cost, not silently applied.
+- **One place for the style in each app**: no other file names a colour or a frame size
   (`ui/Lcars.kt` + `ui/Arrangement.kt`; `styles/1-tokens.css`).
-- **Readable, structured code** [SAID 2026-11-26]: small named units, one job each, a README
-  section on how the code is organised.
-- **A local tool works offline and asks for no network permission** [SAID 2026-11-30].
-- **Judge size and density on the real screen** [RULEBOOK L8].
-
-Faults that cost a round each, so check for them:
-
-| Fault | Where it bit |
-|---|---|
-| Frame blocks coloured for variety | Tricorder day frame |
-| Round or squat buttons from a fixed touch height | Tricorder setup, ambient setter |
-| A raw line with floating text as a divider | Tricorder folded upright |
-| Text overlapping buttons; no common grid | Tricorder first mock-ups |
-| A mock-up nobody looked at before the owner did | Tricorder first mock-ups |
-| A network permission nobody asked for | MD Viewer 0.1.0 |
-| The frame's black cut drawn over the content | MD Viewer |
-| A colour variable inside a text mark's style; two marks on the same text | MD Viewer, older WebView |
-| First key press lost until the screen is touched; keys ignored while the on-screen keyboard composes a word | MD Viewer |
-
----
-
-## 11. Before showing a screen
-
-1. All four postures drawn, and looked at.
-2. Every frame block says something; no heading repeats a lit control.
-3. Every colour on the screen is in the table of section 3 with that meaning. No yellow or red outside caution and warning. No green.
-4. Every pressable thing has round ends; nothing rectangular is pressable; no pill shorter than twice its height.
-5. Controls in a group are the same size and on one grid; none pushed against a bar.
-6. Every label is a short accurate term, none invented, none softened, none a sentence.
-7. Nothing covers the primary content except marks that belong on it.
-8. The main action is where it is in every other posture.
-9. With nothing wrong, nothing is lit that does not need to be.
-10. Any limit you imported is named in the report, with what it costs.
+- **Readable, structured code** [S]: small named units, one job each, a README section on how the
+  code is organised.
+- **A local tool works offline and asks for no network permission** [S].
+- **Judge size and density on the real screen** [R L8].
+- **Traps met in MD Viewer**: on an older WebView, a colour variable inside a text mark's style,
+  and two marks on the same text; the first key press lost until the screen is touched; keys
+  ignored while the on-screen keyboard composes a word.

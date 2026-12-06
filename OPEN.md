@@ -6,13 +6,13 @@ decided and `GUIDE.md` says so.
 
 ## Undecided
 
-- **Rules marked [PRACTICE] in the guide.** Used in an app without objection, never decided:
+- **Rules marked [U] in the guide.** Used in an app without objection, never decided:
   the frame sizes for the two displays; NIGHT as the starting brightness; list rows with a
   rounded cap; the thin rail on the cover display; running text in the system's sans; panels
   beside the content when wide and under it when narrow.
-- **Rules marked [PROPOSED].** Everything the rulebook's v0.4 added is unjudged by the owner,
-  including: round ends mean touch (K7), advisory as a third alert level (A3), colour never the
-  only carrier (C4), the 10 mm touch target (K3).
+- **Rules marked [P].** Everything the rulebook's v0.4 added is unjudged by the owner,
+  including: advisory as a third alert level (A3), colour never the only carrier (C4), the
+  10 mm touch target (K3).
 - **Touch size.** The owner said "don't overindex on accessibility" (2026-11-26) and has used
   51 dp and 48 dp controls. There is no stated lower limit.
 - **Frame on the right.** The owner suggested offering it as a setting (2026-11-26). Built in
@@ -27,6 +27,15 @@ decided and `GUIDE.md` says so.
 - **A second set of colours** (syntax colours, several searches, several people): the guide says
   "outside yellow and red, and say so". No rule yet for how many, or which.
 - **Keyboard shortcuts.** MD Viewer's key choices are its builder's. No shared set across apps yet.
+- **Blocks that locate.** MD Viewer paints the block of the section being read orange. Whether
+  the reader's place should instead be shown as the view in use is (a bar beside a block in
+  the frame colour) has not been said.
+
+## Decided, not yet built
+
+- **The bar beside the view in use** (2026-12-06). Tricorder still paints that block orange and
+  draws an orange tab inside it (`ui/ChromeView.kt`); `tokens/Lcars.kt` is a copy of the app and
+  still says so.
 
 ## Where this guide and the rulebook differ
 
@@ -34,6 +43,8 @@ decided and `GUIDE.md` says so.
   and rhythm. The owner on 2026-11-26, about exactly that: "annoying rainbow with no sense of
   semantic meaning". The guide follows the owner: one frame colour that means nothing; a block
   takes a colour only to say something. The rulebook has not been changed.
+- **The view in use.** The pattern catalog's kit draws its block 10 px wider. The guide marks it
+  with an orange bar beside a block in the frame colour.
 - **`dim`.** Rulebook `#6E5E6E` (3.5 to 1 on black). The apps use `#8E7E8E`, which is readable
   as text.
 - **Marks on the primary content.** The Tricorder brief first read "nothing may cover the

@@ -28,9 +28,8 @@ disagreement belongs in `OPEN.md` until the rulebook catches up.
 | `E:\ClaudeProjects\tricorder\app\src\main\java\app\tricorder\ui\` | The frame as built and used: `Lcars.kt`, `Arrangement.kt`, `ChromeView.kt` |
 | `E:\ClaudeProjects\mdview` | The same frame as a web page; what a reading app needs; faults found on the way |
 
-Each rule in the guide is marked **[SAID]**, **[RULEBOOK]**, **[PROPOSED]** or **[PRACTICE]**;
-the guide's first section says what each means. Quotations are the owner's. A rule marked
-[PRACTICE] is something the two apps do that the owner has not objected to: it is not a decision.
+Each rule in the guide carries its standing ([S], [R], [P] or [U]); the guide's opening says
+what each means. Quotations are the owner's.
 
 ## Using it from an app
 
@@ -46,10 +45,11 @@ sizes.
 ## Changing a rule
 
 1. A fault turns up in an app. Fix the app if the guide already covers it.
-2. If the guide is wrong or silent, write the wart into `OPEN.md` with the date, the app and
-   the owner's words.
-3. When the owner decides, change `GUIDE.md` (and the token files if a number changed), mark the
-   rule [SAID] with the date, and take the entry out of `OPEN.md`.
+2. If the guide is wrong or silent and the owner has not decided, note it in `OPEN.md`: the
+   date, the app, what happened.
+3. When the owner decides, rewrite the rule where it stands in `GUIDE.md` (and the token files
+   if a number changed), mark it [S], and take the note out of `OPEN.md`. The guide's rule 0
+   holds: nothing is appended, and the guide stays within its size. What it said before is in git.
 4. Commit with what changed and why. Apps pick the change up the next time they are touched;
    note in the commit which apps still carry the old value.
 
