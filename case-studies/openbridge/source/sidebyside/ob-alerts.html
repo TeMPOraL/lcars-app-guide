@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Their alert list as a whole screen: the layout of their demo's alert page (top bar, obc-alert-list-details, a toolbar
+     with Mute and Ack all visible), filled with the seven sample alerts of their own component gallery, because the live
+     demo's list is empty at rest. Components: OpenBridge 2.1.1, dusk palette. -->
+<html lang="en" data-obc-theme="dusk">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@oicl/openbridge-webcomponents@2.1.1/dist/openbridge.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@oicl/openbridge-webcomponents@2.1.1/bundle/openbridge-webcomponents.bundle.js"></script>
+<link rel="stylesheet" href="ob.css">
+<style>
+  .container { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; background: var(--container-background-color); }
+  obc-alert-list-details { flex: 1 1 0; min-height: 0; }
+  .toolbar { background: var(--container-global-color); height: 48px; display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 0 16px; }
+</style>
+</head>
+<body class="obc-component-size-regular">
+<div class="app">
+  <obc-top-bar apptitle="OpenBridge" pagename="Alerts" showclock showdimmingbutton>
+    <obc-alert-button slot="alerts" nalerts="7" alerttype="alarm" counter blinking></obc-alert-button>
+    <obc-clock slot="clock" date="2026-12-06T15:33:00Z"></obc-clock>
+  </obc-top-bar>
+  <div class="container">
+    <obc-alert-list-details id="list" showtime></obc-alert-list-details>
+    <div class="toolbar">
+      <obc-button showleadingicon>Mute<obi-silence-iec slot="leading-icon"></obi-silence-iec></obc-button>
+      <obc-button variant="raised">Ack all visible</obc-button>
+    </div>
+  </div>
+</div>
+<script type="module">
+  // the seven sample alerts of their gallery story "Alert List Details / Regular", as read from its capture
+  const t = (hms) => new Date("2026-12-06T" + hms);
+  const ack = { acknowledgedBy: "John Doe", acknowledgedAt: t("15:00:00") };
+  const alerts = [
+    { id: "1", tagId: "#1", type: "alarm", source: "ECDIS", text: "Risk of collision with vessel MV NORDIC at CPA 0.2nm", time: t("15:32:15"), acknowledged: false, active: true },
+    { id: "3", tagId: "#3", type: "alarm", source: "ME 1", text: "Port main engine load exceeds 95% of MCR", time: t("13:18:47"), acknowledged: ack, active: true },
+    { id: "4", tagId: "#4", type: "warning", source: "ECDIS", text: "Under keel clearance below safety margin: 2.5m", time: t("12:52:33"), acknowledged: false, active: true, noAck: true },
+    { id: "5", tagId: "#5", type: "warning", source: "Weather", text: "True wind speed 35kts exceeds operational limit", time: t("11:27:08"), acknowledged: false, active: true },
+    { id: "6", tagId: "#6", type: "warning", source: "GPS", text: "Position source switched to secondary GPS", time: t("10:14:55"), acknowledged: false, active: true },
+    { id: "2", tagId: "#2", type: "warning", source: "ECDIS", text: "Vessel has deviated from planned route by 0.5nm", time: t("14:45:22"), acknowledged: ack, active: true },
+    { id: "7", tagId: "#7", type: "caution", source: "ME 1", text: "HFO temperature approaching lower limit: 115°C", time: t("09:39:42"), acknowledged: ack, active: true },
+  ];
+  customElements.whenDefined("obc-alert-list-details").then(() => { document.getElementById("list").alerts = alerts; });
+</script>
+</body>
+</html>

@@ -9,6 +9,8 @@ The owner's rules for building LCARS-style app screens, in one place that apps c
   (`lcars-tokens.css`) and for Android views (`Lcars.kt`, `Arrangement.kt`), and the typeface
   (`Antonio.ttf` with its licence).
 - **`OPEN.md`** lists what is undecided, and collects warts as they come up.
+- **`case-studies/`** holds worked comparisons. `openbridge/` sets the guide against the
+  OpenBridge design system: open its `index.html`.
 
 ## What this is, and is not
 

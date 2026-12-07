@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>loading</title>
+<!-- One side-by-side pair as a sheet: pair.html?p=1-conning . Rendered to shots/pair-<id>.png by
+     node shoot.mjs --html=sidebyside/pair.html --prefix=pair- 1-conning 2-alerts 3-ksp 4-tricorder -->
+<style>
+  html, body { margin: 0; background: #0B0A0C; }
+  body { width: 1080px; font-family: "Segoe UI", system-ui, sans-serif; color: #E9E1D6; }
+  header { padding: 26px 30px 6px; }
+  .k { font-size: 19px; letter-spacing: .08em; color: #9A8FA0; text-transform: uppercase; }
+  h1 { font-size: 36px; line-height: 1.15; margin: 6px 0 10px; font-weight: 600; }
+  figure { margin: 0; padding: 14px 0 0; }
+  figcaption { padding: 0 30px 10px; font-size: 22px; line-height: 1.4; }
+  figcaption b { color: #FFFFFF; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-right: .5em; }
+  img { display: block; width: 100%; height: auto; background: #000; }
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 12px; }
+  .side figcaption { padding: 0 6px 10px; font-size: 20px; }
+  ol { margin: 0; padding: 22px 30px 30px 66px; font-size: 24px; line-height: 1.42; }
+  li { margin: 0 0 10px; padding-left: 6px; }
+  li::marker { color: #FFFFFF; font-weight: 600; }
+  em { font-style: normal; color: #C9BFD0; }
+</style>
+<header><div class="k" id="k"></div><h1 id="t"></h1></header>
+<div id="f"></div>
+<ol id="n"></ol>
+<script src="pairs.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get("p"), i = PAIRS.findIndex((p) => p.id === id), p = PAIRS[i];
+  document.getElementById("k").textContent = `Side by side · ${i + 1} of ${PAIRS.length}`;
+  document.getElementById("t").textContent = p.title;
+  const fig = (s) => `<figure><figcaption><b>${s.who}</b>${s.cap}</figcaption><img src="${s.img}" width="${s.w}" height="${s.h}"></figure>`;
+  document.getElementById("f").className = p.layout;
+  document.getElementById("f").innerHTML = [p.a, p.b, p.c, p.d].filter(Boolean).map(fig).join("");
+  document.getElementById("n").innerHTML = p.notes.map((t) => `<li>${t}</li>`).join("");
+  Promise.all([...document.images].map((im) => im.decode().catch(() => 0))).then(() => { document.title = "ready"; });
+</script>

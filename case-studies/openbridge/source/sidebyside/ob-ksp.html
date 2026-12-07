@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- The KSP Ops panel (approved baseline, screenshot of 2026-09-27, portrait 1440 x 2560) rebuilt from OpenBridge's own
+     published components (version 2.1.1), in their dusk palette. Same sections in the same order, same values, the same
+     words in their casing. The orbit plot and the link histogram have no component of theirs and are shown as pictures
+     cut from our panel. -->
+<html lang="en" data-obc-theme="dusk">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@oicl/openbridge-webcomponents@2.1.1/dist/openbridge.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@oicl/openbridge-webcomponents@2.1.1/bundle/openbridge-webcomponents.bundle.js"></script>
+<link rel="stylesheet" href="ob.css">
+<style>
+  .page { grid-template-columns: 1fr; grid-auto-rows: min-content; align-content: start; }
+  .in { width: 1300px; margin: 0 auto; padding: 4px 0 20px; }
+  .facts { display: flex; gap: 48px; align-items: flex-end; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 32px; }
+  .bars { display: grid; grid-template-columns: 150px 1fr 190px; gap: 6px 20px; align-items: center; }
+  .bars .k { color: var(--element-neutral-color); font-size: 16px; }
+  .bars .v { text-align: right; font-size: 16px; font-weight: 600; }
+  .bars obc-progress-bar { width: 100%; }   /* their compact horizontal bar; their gauges are full instruments with a scale */
+  .orbit { display: grid; grid-template-columns: 860px 1fr; gap: 0 40px; align-items: start; }
+  .pic { background: #000 url(src/our-ksp.png) no-repeat; border-radius: 6px; }
+  .tapes { display: grid; grid-template-columns: repeat(3, 190px) 1fr; gap: 0 40px; align-items: start; }
+  .tape { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tape obc-gauge-vertical { height: 400px; width: 150px; }
+  .tape .k { color: var(--element-neutral-color); font-size: 14px; }
+  h4 { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--element-neutral-color); }
+  obc-readout-list { width: 100%; }
+</style>
+</head>
+<body class="obc-component-size-regular">
+<div class="app">
+  <obc-top-bar apptitle="Ops" pagename="Inspiration of the Windward Spirit" showclock showdimmingbutton>
+    <obc-alert-button slot="alerts" nalerts="0"></obc-alert-button>
+    <obc-clock slot="clock" date="2026-09-27T23:17:00Z"></obc-clock>
+  </obc-top-bar>
+  <div class="below"><div class="page" id="page"></div></div>
+</div>
+<script type="module">
+  // small builders, so the page reads as content
+  const ro = (label, value, o = {}) => `<obc-readout label="${label}" ${o.unit ? `unit="${o.unit}"` : ""} ${value == null ? "" : `value="${value}"`} ${o.text ? 'valuetype="text"' : ""} ${o.fd != null ? `fractiondigits="${o.fd}"` : ""} size="${o.size ?? "large"}" ${o.enh ? 'priority="enhanced"' : ""} direction="${o.dir ?? "vertical"}"></obc-readout>`;
+  const li = (label, value, o = {}) => `<obc-readout-list-item label="${label}" ${o.unit ? `unit="${o.unit}"` : ""} ${value == null ? "" : `value="${value}"`} ${o.text ? 'valuetype="text"' : ""} ${o.fd != null ? `fractiondigits="${o.fd}"` : ""}></obc-readout-list-item>`;
+  const card = (title, body) => `<obc-card><div slot="title">${title}</div><div class="in">${body}</div></obc-card>`;
+  const bar = (k, pct, v) => `<span class="k">${k}</span><obc-progress-bar value="${pct}" priority="regular"></obc-progress-bar><span class="v">${v}</span>`;
+  const tape = (k, unit, v, min, max, step) => `<div class="tape"><span class="k">${k} · ${unit}</span><obc-gauge-vertical minvalue="${min}" maxvalue="${max}" value="${v}" primarytickmarkinterval="${step}"></obc-gauge-vertical>${ro(k, v, { unit, size: "regular", dir: "horizontal" })}</div>`;
+
+  document.getElementById("page").innerHTML = [
+    card("Mission", `<div class="facts">${ro("Body", "Jool", { text: 1 })}${ro("Situation", "Escaping", { text: 1 })}${ro("MET", "5963:07:57", { text: 1, enh: 1 })}${ro("UT", "D994", { text: 1 })}</div>
+      <div class="note" style="margin-top:12px">Flight events · MET 5963:02:04 · Link · Inspiration of the Windward Spirit</div>`),
+    card("Propulsion · consumables", `<div class="note" style="margin-bottom:12px">S1 · thrust 0 / 120 kN · throttle 0 % · TWR 1.06 · mass 99.0 t</div>
+      <div class="two"><div class="facts">${ro("NERV × 2", "0.0", { unit: "kN", fd: 1 })}${ro("Isp", "800", { unit: "LF" })}${ro("ΔV stage · est", "0", { unit: "m/s" })}</div>
+      <div class="bars">${bar("Liquid fuel", 46, "46 %")}${bar("Electric", 100, "8,965 / 8,965")}${bar("Monoprop", 99, "2,165 / 2,185")}${bar("Ablator", 100, "9,000 / 9,000")}${bar("Oxidizer", 3, "430 / 14,520")}</div></div>`),
+    card("Burn · no maneuver node", `<div class="four">${ro("Burn start", null)}${ro("ΔV remaining", null, { unit: "m/s" })}${ro("Burn time", null, { unit: "s" })}${ro("Node in", null)}</div>
+      <h4 style="margin-top:16px">Attitude error · no maneuver node</h4><obc-gauge-horizontal style="height:64px;width:100%" minvalue="0" maxvalue="30" value="2" primarytickmarkinterval="10"></obc-gauge-horizontal>`),
+    card("Orbit", `<div class="orbit"><div class="pic" style="width:860px;height:520px;background-position:-185px -906px"></div>
+      <obc-readout-list>${li("Apoapsis", "Escape", { text: 1 })}${li("Time to AP", null)}${li("Periapsis", "164.2", { unit: "km", fd: 1 })}${li("Semi-major", "-66621.1", { unit: "km", fd: 1 })}${li("Eccentricity", "1.093", { fd: 3 })}${li("Inclination", "1.6", { unit: "°", fd: 1 })}${li("Period", "SOI T-50d 2h", { text: 1 })}${li("Impact", "None", { text: 1 })}${li("Post-burn AP", null)}${li("Post-burn PE", null)}${li("Post-burn inc", null)}</obc-readout-list></div>`),
+    card("Flight · altitude / vertical speed / orbital velocity", `<div class="tapes">${tape("Altitude", "km", 9727, 8000, 12000, 1000)}${tape("Vert spd", "m/s", -5043, -10000, 2000, 2000)}${tape("Orbital vel", "m/s", 6338, 4000, 9000, 1000)}
+      <div class="two" style="gap:20px 32px">${ro("Pitch", "-46.1", { unit: "°", fd: 1 })}${ro("Heading", "88.6", { unit: "°", fd: 1 })}${ro("Roll", "-88.3", { unit: "°", fd: 1 })}${ro("G-load", "0.00", { unit: "g", fd: 2 })}${ro("Surface spd", "5161", { unit: "m/s" })}${ro("Dyn pressure", "0.0", { unit: "kPa", fd: 1 })}${ro("Time to AP", null)}${ro("Time to PE", "38:16", { text: 1 })}</div></div>
+      <div class="note" style="margin-top:12px">Marks on our tapes that have no place here: ATM 200.0 and PE 164.2 on altitude, CIRC 4,238 on orbital velocity.</div>`),
+    card("Approach · no target", `<div class="four">${ro("Distance", null)}${ro("Rel speed", null, { unit: "m/s" })}${ro("Closing", null, { unit: "m/s" })}${ro("Contact in", null)}${ro("Closest appr", null)}${ro("Closest in", null)}${ro("Rel inc", null, { unit: "°" })}${ro("Target", null)}</div>`),
+    card("Link · data age · 4 s", `<div class="pic" style="width:1010px;height:76px;background-position:-150px -2318px"></div>
+      <div class="note" style="margin-top:8px">Med 14 · p95 23 · max 34 ms · 50 pkt/s · 0 stale frames · telemetry · stream 50 Hz · live</div>`),
+  ].join("");
+</script>
+</body>
+</html>

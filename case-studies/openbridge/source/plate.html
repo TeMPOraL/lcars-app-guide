@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>loading</title>
+<!-- One mock-up with its caption: plate.html?p=01 . shoot.mjs turns each into shots/<id>.png -->
+<style>
+  @font-face { font-family: Antonio; src: url(../../../tokens/Antonio.ttf) format("truetype"); font-weight: 100 700; }
+  html, body { margin: 0; background: #0B0A0C; }
+  body { width: 1080px; font-family: "Segoe UI", system-ui, sans-serif; color: #E9E1D6; }
+  header { padding: 26px 30px 16px; }
+  .k { font-size: 19px; letter-spacing: .08em; color: #9A8FA0; text-transform: uppercase; }
+  h1 { font-size: 38px; line-height: 1.15; margin: 6px 0 14px; font-weight: 600; }
+  .src { font-size: 23px; line-height: 1.4; margin: 6px 0; }
+  .src b { color: #C9BFD0; font-weight: 600; }
+  #o { background: #000; }
+  svg { display: block; }
+  ol { margin: 0; padding: 20px 30px 30px 66px; font-size: 24px; line-height: 1.42; }
+  li { margin: 0 0 10px; padding-left: 6px; }
+  li::marker { color: #FFFFFF; font-weight: 600; }
+  em { font-style: normal; color: #C9BFD0; }
+</style>
+<header><div class="k" id="k"></div><h1 id="t"></h1><div class="src" id="a"></div><div class="src" id="b"></div></header>
+<div id="o"></div>
+<ol id="n"></ol>
+<div class="src" id="x" style="padding: 0 30px 30px; margin-top: -14px" hidden></div>
+<script src="kit.js"></script>
+<script src="mk.js"></script>
+<script src="instruments.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), id = q.get("p"), dir = q.get("d") || "plates";
+  const s = document.createElement("script");
+  s.src = `${dir}/${id.split("@")[0]}.js`;   // an id may name a variant of its file's sheet: lcars-conning@day
+  s.onload = async () => {
+    await Promise.all([document.fonts.load("700 20px Antonio"), document.fonts.load("600 20px Antonio")]);
+    const p = MOCKS.find((p) => p.id === id);
+    document.getElementById("k").textContent = p.kicker;
+    document.getElementById("t").textContent = p.title;
+    document.getElementById("a").innerHTML = `<b>${p.labelA ?? "Theirs"}:</b> ` + p.theirs;
+    document.getElementById("b").innerHTML = `<b>${p.labelB ?? "Ours today"}:</b> ` + p.ours;
+    document.getElementById("o").innerHTML = p.render();
+    const el = document.querySelector("svg"); el.setAttribute("width", p.W); el.setAttribute("height", p.H);
+    document.getElementById("n").innerHTML = p.notes.map((t) => `<li>${t}</li>`).join("");
+    if (p.listType) document.getElementById("n").type = p.listType;   // "A" when a sheet letters its rows
+    if (p.open) { const x = document.getElementById("x"); x.innerHTML = "<b>Open:</b> " + p.open; x.hidden = false; }   // what the sheet leaves undecided
+    document.title = "ready";
+  };
+  document.head.appendChild(s);
+  window.onerror = (m, src, line) => { document.body.insertAdjacentHTML("beforeend", `<pre style="color:#f55;font:16px monospace;padding:8px">${m} @ ${src}:${line}</pre>`); document.title = "error"; };
+</script>

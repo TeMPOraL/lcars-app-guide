@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Tricorder's scan screen (render of 2026-11-27, unfolded on its side, 1161 x 1022 dp) rebuilt from OpenBridge's own
+     published components (version 2.1.1), in their dusk palette. Same values and the same words, in their casing.
+     The thermal test picture is redrawn here: the app's render carries its marks in our typeface. -->
+<html lang="en" data-obc-theme="dusk">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@oicl/openbridge-webcomponents@2.1.1/dist/openbridge.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@oicl/openbridge-webcomponents@2.1.1/bundle/openbridge-webcomponents.bundle.js"></script>
+<link rel="stylesheet" href="ob.css">
+<style>
+  .page { grid-template-columns: 1fr 300px; grid-template-rows: 1fr auto; }
+  .picture { grid-column: 1; grid-row: 1; }
+  .values { grid-column: 1; grid-row: 2; }
+  .side { grid-column: 2; grid-row: 1 / span 2; }
+  .frame { position: relative; width: 753px; height: 590px; margin: 0 auto; border-radius: 6px; overflow: hidden;
+    background: linear-gradient(160deg, #5a1470 0%, #3a0f6e 40%, #2a0b68 60%, #6a1576 100%); }
+  .face { position: absolute; left: 27%; top: 14%; width: 40%; height: 68%; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 42%, #fffdf4 0%, #fff6d8 38%, #ffe27a 62%, #ffd23c 78%); }
+  .chest { position: absolute; left: 8%; right: 14%; top: 79%; bottom: 0; background: linear-gradient(90deg, #cc4450, #e2602f 50%, #cc4450); }
+  .cold { position: absolute; left: 80.5%; top: 16%; width: 6.6%; aspect-ratio: 1; border-radius: 50%; background: #0c0a20; }
+  .mark { position: absolute; font-size: 14px; line-height: 20px; font-weight: 600; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; white-space: nowrap; }
+  .spot { position: absolute; left: 46.5%; top: 34.5%; width: 44px; height: 44px; border: 2px solid #fff; border-radius: 4px; box-shadow: 0 0 0 1px #000; }
+  .scale { display: flex; align-items: center; gap: 12px; width: 753px; margin: 12px auto 0; font-size: 14px; color: var(--element-neutral-color); }
+  .ramp { flex: 1; height: 12px; border-radius: 2px; background: linear-gradient(90deg, #06051a, #2a0b68 25%, #a01c7a 48%, #e2602f 68%, #ffd23c 88%, #fffdf4); position: relative; }
+  .ramp i { position: absolute; left: 95.3%; top: 14px; border: 5px solid transparent; border-bottom-color: var(--element-active-color); transform: translateX(-5px); }
+  .values .pad { display: flex; gap: 40px; align-items: flex-end; }
+  .group { display: flex; flex-direction: column; gap: 6px; }
+  .group .row { flex-wrap: nowrap; align-items: center; gap: 20px; }
+  .group h4 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--element-neutral-color); display: flex; gap: 8px; align-items: center; }
+  .side .pad { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+  .stepper { display: flex; }
+  .fill { flex: 1; }
+  .values .pad { width: 753px; margin: 0 auto; padding: 4px 0 12px; }
+  .side .pad { width: 268px; margin: 0 auto; padding: 4px 0 16px; height: 880px; }
+  .facts { display: flex; gap: 12px; align-items: center; width: 753px; margin: 0 auto; padding: 0 0 12px; }
+  .facts .k { font-size: 14px; color: var(--element-neutral-color); }
+</style>
+</head>
+<body class="obc-component-size-regular">
+<div class="app">
+  <obc-top-bar apptitle="Tricorder" pagename="Scan" showclock showdimmingbutton>
+    <obc-alert-button slot="alerts" nalerts="0"></obc-alert-button>
+    <obc-clock slot="clock" date="2026-11-27T02:14:00Z"></obc-clock>
+  </obc-top-bar>
+  <div class="below">
+    <obc-navigation-menu variant="compact">
+      <obc-navigation-item slot="main" variant="compact" label="Scan" checked hasicon><obi-camera slot="icon"></obi-camera></obc-navigation-item>
+      <obc-navigation-item slot="main" variant="compact" label="Setup" hasicon><obi-settings-iec slot="icon"></obi-settings-iec></obc-navigation-item>
+      <obc-navigation-item slot="main" variant="compact" label="Diag" hasicon><obi-diagnostic-google slot="icon"></obi-diagnostic-google></obc-navigation-item>
+      <obc-navigation-item slot="main" variant="compact" label="Log" hasicon><obi-log-open slot="icon"></obi-log-open></obc-navigation-item>
+    </obc-navigation-menu>
+    <div class="page">
+      <obc-card class="picture">
+        <div slot="title">Thermal</div>
+        <div class="facts">
+          <span class="k">Subject</span><obc-button variant="normal" showtrailingicon>Anna-Maria<obi-chevron-down-google slot="trailing-icon"></obi-chevron-down-google></obc-button>
+          <span class="k">Facing</span>
+          <obc-toggle-button-group value="away" hugtext>
+            <obc-toggle-button-option value="away">Away</obc-toggle-button-option>
+            <obc-toggle-button-option value="self">Self</obc-toggle-button-option>
+          </obc-toggle-button-group>
+          <span class="fill"></span>
+          <obi-connection-4-bars></obi-connection-4-bars><span class="k">Live</span>
+        </div>
+        <div class="frame">
+          <div class="face"></div><div class="chest"></div><div class="cold"></div>
+          <div class="spot"></div>
+          <div class="mark" style="left: 39.5%; top: 36%">34.2</div>
+          <div class="mark" style="left: 52%; top: 36%">Max 35.0</div>
+          <div class="mark" style="left: 84%; top: 13.5%">Min 17.8</div>
+        </div>
+        <div class="scale"><span>17.8</span><div class="ramp"><i></i></div><span>35.0</span></div>
+      </obc-card>
+      <obc-card class="values">
+        <div slot="title">Reading</div>
+        <div class="pad">
+          <div class="group"><h4>Live</h4>
+            <div class="row">
+              <obc-readout label="Raw" unit="°C" value="34.2" fractiondigits="1" size="large" direction="horizontal"></obc-readout>
+              <obc-readout label="Estimate" unit="°C" value="36.0" fractiondigits="1" size="large" priority="enhanced" direction="horizontal"></obc-readout>
+              <obc-tag label="Est"></obc-tag>
+            </div>
+          </div>
+          <div class="group"><h4>Last stored</h4>
+            <div class="row">
+              <obc-readout label="Raw" unit="°C" value="34.6" fractiondigits="1" size="large" direction="horizontal"></obc-readout>
+              <obc-readout label="Estimate" unit="°C" value="36.4" fractiondigits="1" size="large" direction="horizontal"></obc-readout>
+              <obc-tag label="Est"></obc-tag>
+            </div>
+          </div>
+        </div>
+        <div class="note" style="padding: 0 16px 16px">Not stored · offset −0.3 · 1 ear, other people, last 6 h</div>
+      </obc-card>
+      <obc-card class="side">
+        <div slot="title">Ambient</div>
+        <div class="pad">
+          <div class="row">
+            <obc-readout label="Ambient" unit="°C" value="22" size="large" direction="horizontal"></obc-readout>
+            <div class="stepper"><obc-button segmentposition="start">−</obc-button><obc-button segmentposition="end">+</obc-button></div>
+          </div>
+          <div class="note">Set 01:50 · sensor ≈ 31.2</div>
+          <span class="fill"></span>
+          <obc-button fullwidth>Subject</obc-button>
+          <obc-button fullwidth>Ear ref</obc-button>
+          <obc-button fullwidth>Capture</obc-button>
+          <div class="obc-component-size-xl"><obc-button variant="raised" fullwidth>Measure</obc-button></div>
+        </div>
+      </obc-card>
+    </div>
+  </div>
+</div>
+</body>
+</html>

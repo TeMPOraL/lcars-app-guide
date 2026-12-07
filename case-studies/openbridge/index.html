@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBridge and the LCARS guide</title>
+<style>
+@font-face { font-family: Antonio; src: url(../../tokens/Antonio.ttf) format("truetype"); font-weight: 100 700; }
+:root {
+  /* The owner's LCARS guide, applied to a document: black ground, running text in the system's sans in warm white,
+     headings in Antonio capitals followed by a frame-coloured rule. One theme by choice: the plates are black screens.
+     Layout: one column; text held to 68 characters, plates up to 1080 px. */
+  --bg: #000000;
+  --text: #E9E1D6;
+  --quiet: #8E7E8E;
+  --frame: #8899CC;
+  --label: #CC99CC;
+  --fact: #FFCC99;
+  --link: #99CCFF;
+  --control: #9999FF;
+  --control-body: #2B2B47;
+  --focus: #FF9900;
+  --hair: #3A2F3A;
+  --display: "Antonio", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--body); }
+main { max-width: 1112px; margin: 0 auto; padding: 16px 16px 64px; display: flex; flex-direction: column; gap: 34px; }
+main > section, header { display: flex; flex-direction: column; gap: 14px; }
+p, ul, ol, h1, h2, h3 { margin: 0; }
+p, li, .cmp { max-width: 68ch; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.bar { display: flex; gap: 6px; height: 32px; font: 700 17px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; color: #000; }
+.bar > span { background: var(--frame); display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 10px 5px; white-space: nowrap; }
+.bar .cap { flex: 0 0 56px; border-radius: 32px 0 0 0; }
+.bar .grow { flex: 1 1 auto; min-width: 0; }
+
+h1 { font: 700 clamp(2.1rem, 7.2vw, 3.4rem)/1.05 var(--display); text-transform: uppercase; color: var(--fact); text-wrap: balance; letter-spacing: .01em; }
+.lede { font-size: 1.12rem; }
+h2 { font: 700 1.55rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--label); display: flex; align-items: center; gap: 14px; text-wrap: balance; }
+h2::after { content: ""; flex: 1 1 40px; height: 3px; background: var(--frame); }
+h3 { font: 700 1.5rem/1.15 var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--fact); text-wrap: balance; }
+.kicker, .who, .cmp .a, .src dt { font: 600 .92rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--label); }
+.who { margin-right: .5em; }
+em { font-style: normal; color: var(--fact); }
+ul, ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+li::marker { color: var(--label); }
+ol li::marker { color: #FFFFFF; font-weight: 600; }
+strong { color: var(--fact); font-weight: 600; }
+
+nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 600 1rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; }
+
+.cmp { display: grid; grid-template-columns: 8.5rem 1fr 1fr; column-gap: 20px; max-width: 1080px; }
+.cmp > div { padding: 9px 0; border-top: 1px solid var(--hair); }
+.cmp .h { font: 600 .92rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--label); border-top: 0; }
+@media (max-width: 720px) {
+  .cmp { grid-template-columns: 1fr; }
+  .cmp .h { display: none; }
+  .cmp > div { border-top: 0; padding: 2px 0; }
+  .cmp .a { border-top: 1px solid var(--hair); padding-top: 12px; margin-top: 8px; }
+  .cmp .t::before, .cmp .o::before { font: 600 .85rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--quiet); margin-right: .6em; }
+  .cmp .t::before { content: "Theirs"; }
+  .cmp .o::before { content: "Ours"; }
+}
+
+.plate { padding-top: 6px; }
+figure { margin: 4px 0; display: flex; flex-direction: column; gap: 8px; }
+.scroll { overflow-x: auto; background: #000; }
+figure img { display: block; width: 100%; max-width: 1080px; height: auto; }
+figure.full img { max-width: none; }   /* its width is then set from data-full, the picture's own size */
+.pair { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.pair.side { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.pair figure img { max-width: 100%; }
+.pair figcaption { color: var(--text); font-size: 1rem; }
+.pair .who { display: block; flex-basis: 100%; }
+figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--quiet); font-size: .92rem; }
+.pill { font: 700 1rem/1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--control); background: var(--control-body); border: 0; border-radius: 18px; height: 36px; min-width: 124px; padding: 0 16px; text-align: right; cursor: pointer; }
+.pill[aria-pressed="true"] { background: var(--control); color: #000; }
+.pill:active { background: #C9C9FF; color: #000; }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; }
+.shots figure img { max-width: 100%; }
+.src { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; }
+.src dd { margin: 2px 0 0; max-width: 68ch; }
+footer { color: var(--quiet); font-size: .92rem; max-width: 68ch; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="bar" aria-hidden="true"><span class="cap"></span><span class="grow">Comparison</span><span>2026-12-06</span></div>
+  <h1>OpenBridge and the LCARS guide</h1>
+  <p class="lede">OpenBridge is an open design system for ship bridges and industrial control rooms. This page compares its thinking with the LCARS guide and rulebook, says what is worth borrowing, and shows each borrowing drawn as an LCARS screen.</p>
+  <nav aria-label="On this page"><a href="#answer">Answer</a><a href="#compare">Side by side</a><a href="#screens">Same screens</a><a href="#indicators">New indicators</a><a href="#borrow">What to borrow</a><a href="#plates">Ten plates</a><a href="#study">Block in use</a><a href="#theirs">Theirs</a><a href="#not">What to leave</a><a href="#thread">The thread</a><a href="#read">What was read</a></nav>
+</header>
+
+<section id="answer">
+  <h2>The short answer</h2>
+  <p>The two agree on almost every principle and start from opposite ends. OpenBridge starts from regulation and neutrality and adds a look last. The guide starts from a fixed look and admits only what carries information.</p>
+  <p><strong>Where they are ahead:</strong> every component is drawn in every state and for four lighting conditions before any application needs it.</p>
+  <p><strong>Where the guide is stricter:</strong> a colour means one thing.</p>
+  <p>Borrow seven components and three working principles. Leave the look, the alert names and the widget set.</p>
+</section>
+
+<section id="compare">
+  <h2>Side by side</h2>
+  <div class="cmp">
+    <div class="h"></div><div class="h">OpenBridge</div><div class="h">LCARS guide and rulebook</div>
+    <div class="a">Starts from</div><div class="t">Regulation, many vendors, one neutral language</div><div class="o">One owner, one fixed look from the show</div>
+    <div class="a">Who it serves</div><div class="t">Teams and vendors who must pass approval</div><div class="o">The owner’s own apps and panels</div>
+    <div class="a">Normal state</div><div class="t">Grey on grey; one accent, blue, for what is in command</div><div class="o">Quiet pastels; nothing green, nothing lit that need not be</div>
+    <div class="a">Colour</div><div class="t">Few hues. Alert colours are also spent on data quality and on advice ranges</div><div class="o">One meaning per colour, enforced. Yellow and red are caution and warning only</div>
+    <div class="a">What is a control</div><div class="t">Flat and borderless; data and controls share one style</div><div class="o">Pills and the frame’s blocks take a press</div>
+    <div class="a">Alerts</div><div class="t">Three levels (alarm, warning, caution), a shape each; a full life cycle with acknowledge, silence and shelve; several flash rates</div><div class="o">Two levels and a proposed third; the test “what do I do, and by when”; almost nothing flashes</div>
+    <div class="a">Lighting</div><div class="t">Four complete palettes, the operator’s choice</div><div class="o">DAY and NIGHT, where NIGHT dims the frame only</div>
+    <div class="a">Contrast</div><div class="t">A figure for every colour step, tied to a job</div><div class="o">Three layers described in words</div>
+    <div class="a">Numbers</div><div class="t">Fixed width, dashes for missing, quality marks, the sensor’s name</div><div class="o">Rules for stale, estimated and absent values; few drawn forms</div>
+    <div class="a">Type</div><div class="t">Mixed case; label and unit under or after the value, small</div><div class="o">Capitals; label above with the shared unit; sized for arm’s length</div>
+    <div class="a">Chrome</div><div class="t">A thin top bar with a fixed anatomy</div><div class="o">A frame in which every block must say something</div>
+    <div class="a">Method</div><div class="t">Every component, every state, every palette drawn, then coded and compared by screenshot</div><div class="o">Rules in prose, example plates, two apps</div>
+    <div class="a">Words</div><div class="t">Plain software words</div><div class="o">The instrument’s own words; accurate before friendly</div>
+  </div>
+</section>
+
+<section id="different">
+  <h2>How different they are</h2>
+  <p>A judgement, not a measurement.</p>
+  <ul>
+    <li><strong>On principle, close.</strong> They share sources: the IMO rules for bridge displays and alerts and ISA-18.2 on alarm management are cited by both. Both say that consistency is the safety feature, that normal is quiet, that alert colours are reserved, and that attention is a limited resource the display must not waste.</li>
+    <li><strong>On identity, opposite.</strong> For them a look is a cost to keep low, so that vendors accept it. For the guide the look is a principle and the reason the thing exists.</li>
+    <li><strong>On colour, the guide is stricter.</strong> They spend alert yellow and red on low-integrity and invalid values and on advice ranges.</li>
+    <li><strong>On completeness, they are far ahead.</strong> They define states the guide does not (on target, cleared before anyone saw it, finger down, focus, every lighting condition) and a method that makes sure a state is drawn before an application needs it.</li>
+  </ul>
+</section>
+
+<section id="screens">
+  <h2>The same screens, both ways</h2>
+  <p>Two of their screens redrawn by the guide, and two of ours rebuilt from their components. Their side is their own published component library (version 2.1.1) and their live demo, not an imitation; our side is the pattern kit and the apps’ own renders. Same data, same size, their dusk palette against our resting frame.</p>
+  <p>Both translations are mine. I am not their designer, and I read only part of their layout guidance; their demo application was the model for how they compose a screen.</p>
+  <p>Pair 1 is shown in day and in night.</p>
+</section>
+
+<section class="plate" id="pair-1-conning">
+  <p class="kicker">Pair 1 of 4</p>
+  <h3>Their conning screen, and the same screen by the guide</h3>
+  <div class="pair stack">
+    <figure>
+      <figcaption><span class="who">OpenBridge · day</span>Their live demo, day palette.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/src/their-conning-day.png" width="1560" height="980" data-full="1560" alt="OpenBridge · day: Their conning screen, and the same screen by the guide" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-1-conning-a" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+    <figure>
+      <figcaption><span class="who">LCARS · DAY</span>The same screen by the guide, frame lit.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/out/lcars-conning-day.png" width="1560" height="980" data-full="1560" alt="LCARS · DAY: Their conning screen, and the same screen by the guide" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-1-conning-b" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+    <figure>
+      <figcaption><span class="who">OpenBridge · night</span>Their live demo, night palette.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/src/their-conning-night.png" width="1544" height="905" data-full="1544" alt="OpenBridge · night: Their conning screen, and the same screen by the guide" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-1-conning-c" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+    <figure>
+      <figcaption><span class="who">LCARS · NIGHT</span>Frame at rest; the content does not change.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/out/lcars-conning-night.png" width="1560" height="980" data-full="1560" alt="LCARS · NIGHT: Their conning screen, and the same screen by the guide" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-1-conning-d" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+  </div>
+  <ol><li><em>Sizes follow use.</em> What is steered by is one size; ship motion is smaller; surroundings are a small list. Wind and current are arrows on the rose.</li><li><em>Read from their demo’s source:</em> the scales for water speed and rudder, wind and current as the bearing they come from, which side is port. Their running index 1 to 6 is dropped.</li><li><em>Inferred:</em> main engine speed to 60 RPM; pitch and roll 15° either way, drawn at twice the true angle; ground speed 5 kn across, 10 kn along.</li><li><em>Left out:</em> their relative-wind compass, the weather picture, their marks for average pitch and roll.</li><li>Our values are those of an earlier capture of theirs, so some numbers differ from the pictures above.</li></ol>
+</section>
+
+<section class="plate" id="pair-2-alerts">
+  <p class="kicker">Pair 2 of 4</p>
+  <h3>Their alert list, and the same alerts by the guide</h3>
+  <div class="pair stack">
+    <figure>
+      <figcaption><span class="who">OpenBridge</span>Their alert list with the seven sample alerts of their own component gallery, in the page layout of their demo, whose live list is empty at rest. Built from their published components, dusk palette.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/out/their-alerts.png" width="1560" height="620" data-full="1560" alt="OpenBridge: Their alert list, and the same alerts by the guide" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-2-alerts-a" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+    <figure>
+      <figcaption><span class="who">LCARS</span>The same seven alerts by the guide and plate 4. Resting frame.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/out/lcars-alerts.png" width="1560" height="620" data-full="1560" alt="LCARS: Their alert list, and the same alerts by the guide" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-2-alerts-b" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+  </div>
+  <ol><li><em>Levels are translated, not renamed.</em> Their alarm is drawn as our WARNING, their warning as CAUTION, their caution as ADVISORY.</li><li><em>Theirs</em> packs level and state into one icon and reads as a table with column heads; the text of every row is white. <em>Ours</em> colours the whole row by level, gives the level a shape and the state its fill, and lets the sections that own the alerts light their sidebar blocks.</li><li><em>Order differs.</em> Ours follows rule A8: most severe, then newest. Theirs puts the alerts still waiting for an acknowledgement first within a level. For an operator who has to act, theirs is arguably the better order.</li><li><em>The alert that may not be acknowledged here.</em> Theirs shows a crossed icon. Ours keeps the control in its place, disabled, with NOT ALLOWED beside it. The reason itself is not in their sample data, so neither shows it.</li></ol>
+</section>
+
+<section class="plate" id="pair-3-ksp">
+  <p class="kicker">Pair 3 of 4</p>
+  <h3>Our KSP Ops panel, and the same panel from their components</h3>
+  <div class="pair side">
+    <figure>
+      <figcaption><span class="who">LCARS</span>The approved Ops panel, screenshot of 2026-09-27. It is older than the guide: its frame blocks are still coloured in turn.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/src/our-ksp.png" width="1440" height="2560" data-full="1440" alt="LCARS: Our KSP Ops panel, and the same panel from their components" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-3-ksp-a" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+    <figure>
+      <figcaption><span class="who">OpenBridge</span>The same sections, values and words, in their casing, built from OpenBridge 2.1.1 components. Dusk palette.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/out/ob-ksp.png" width="1440" height="2560" data-full="1440" alt="OpenBridge: Our KSP Ops panel, and the same panel from their components" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-3-ksp-b" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+  </div>
+  <ol><li><em>Carries over cleanly:</em> every number, the consumable levels, and the missing values, which their readouts draw as dashes without being told.</li><li><em>Has no place in their system:</em> the header facts (body, situation, mission time), which went into a card because their top bar holds application, page, alerts and clock; the state words on the sidebar blocks, which went into card titles or were lost; the marks on the tapes for the top of the atmosphere, the periapsis and the circular-orbit speed.</li><li><em>No component of theirs:</em> the orbit plot and the link histogram. Both are shown as pictures cut from our panel.</li><li><em>Density.</em> Their version is calmer and ends about 150 px short of the foot of the screen with the same content. Its labels are small, which is the complaint in the thread, and the three flight values lose what the tapes gave them: the rate and the reference marks.</li></ol>
+</section>
+
+<section class="plate" id="pair-4-tricorder">
+  <p class="kicker">Pair 4 of 4</p>
+  <h3>Tricorder’s scan screen, and the same screen from their components</h3>
+  <div class="pair stack">
+    <figure>
+      <figcaption><span class="who">LCARS</span>The app’s own render of 2026-11-27, the newest on disk; later builds changed some labels. Unfolded, on its side. The picture is the app’s synthetic test picture.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/src/our-tricorder.png" width="2322" height="2044" data-full="1161" alt="LCARS: Tricorder’s scan screen, and the same screen from their components" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-4-tricorder-a" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+    <figure>
+      <figcaption><span class="who">OpenBridge</span>The same content from OpenBridge 2.1.1 components, dusk palette. The test picture is redrawn here, because the app’s render carries its marks in our typeface.</figcaption>
+      <div class="scroll"><img src="source/sidebyside/out/ob-tricorder.png" width="2322" height="2044" data-full="1161" alt="OpenBridge: Tricorder’s scan screen, and the same screen from their components" loading="lazy"></div>
+      <figcaption><button type="button" class="pill" id="size-4-tricorder-b" aria-pressed="false">Full size</button></figcaption>
+    </figure>
+  </div>
+  <ol><li><em>Navigation.</em> Their rail is 64 px wide against our 97 dp sidebar, and each item carries an icon and a name but no state. READY, AMB 22, 25 HZ and STORED have nowhere to go.</li><li><em>Subject and facing</em> are header facts in ours and become controls in theirs, a dropdown and a two-way switch. That is one press fewer to change them, and one fact fewer that is always in the same place.</li><li><em>Estimates.</em> Their readout has no mark for an estimate. The ≈ and EST of ours became a separate tag beside the value.</li><li><em>MEASURE.</em> Theirs is their largest button size in the accent colour. Ours is a block of more than twice that area, placed to be hit half-blind.</li><li><em>With no alert</em> both stay quiet: theirs shows an idle bell, ours a dark band.</li></ol>
+</section>
+
+<section id="indicators">
+  <h2>New indicators</h2>
+  <p>The pairs showed what the pattern catalog lacks: an instrument for a steered angle, a mark for motion round a vehicle, and one instrument for a machine with two quantities. Six were designed and pair 1 was redrawn with them. They are proposals, in neither the catalog nor the guide.</p>
+</section>
+
+<section class="plate" id="elements">
+  <p class="kicker">New indicators · the elements</p>
+  <h3>Six indicators for angles and for motion round a vehicle</h3>
+  <p><span class="who">How to read</span> left to right: off target, on target, off, in caution. Tan is measured. The marker is what was asked for: sky and clear of the scale while off target, small and dim on the scale once on target. Blue is a fixed reference. Yellow only past a limit.</p>
+  <p><span class="who">New to the catalog</span> all but the upright bar, which joins the catalog’s deviation bar (RD-6) and level column (RD-12).</p>
+  <figure>
+    <div class="scroll"><img src="plates/elements.png" width="1080" height="1598" data-full="1080" alt="LCARS mock-up: Six indicators for angles and for motion round a vehicle" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-elements" aria-pressed="false">Full size</button><span>The rows are marked like the notes below.</span></figcaption>
+  </figure>
+  <ol><li><em>Arc.</em> An angle within limits, shown as an angle: rudder, roll, pitch.</li><li><em>Dial.</em> An angle round the circle, with the ranges to hold and to avoid of plate 2.</li><li><em>Upright bar.</em> A signed quantity along the vehicle’s axis, lit away from a zero inside the bar.</li><li><em>Two bars, one instrument.</em> One machine, two quantities. One gap apart under shared caps; markers and limits on the outer sides.</li><li><em>Chevrons.</em> Motion over the ground. They point the way it goes; their number is the speed.</li><li><em>Dial and bar, one instrument.</em> A thruster’s direction and thrust as one vector.</li></ol>
+  <p><span class="who">Open</span> sizes and line weights; numbers on a dial; whether a small angle may be drawn larger than true; what these are called.</p>
+</section>
+
+<section id="borrow">
+  <h2>What to borrow</h2>
+  <p>Seven components, each with states or forms the pattern catalog does not have yet:</p>
+  <ul>
+    <li><a href="#plate-01">Plate 1</a>: states for the commanded-value marker (off target, on target, being set) and a readout that pairs the two numbers.</li>
+    <li><a href="#plate-02">Plate 2</a>: ranges to hold and ranges to avoid, told apart by shape, each with a resting and an active look.</li>
+    <li><a href="#plate-03">Plate 3</a>: numbers of fixed width, dashes for a missing value, doubt shown without yellow or red.</li>
+    <li><a href="#plate-04">Plate 4</a>: a shape per alert level, and the state “cleared before anyone saw it”.</li>
+    <li><a href="#plate-05">Plate 5</a>: a family of one-line instrument glyphs for rows.</li>
+    <li><a href="#plate-06">Plate 6</a>: who has control, and a clock that is seen to tick, as header facts.</li>
+    <li><a href="#plate-07">Plate 7</a>: three named widths for the left frame, with a rule for which one a screen gets.</li>
+  </ul>
+  <p>Three adjustments of principle:</p>
+  <ul>
+    <li><a href="#plate-08">Plate 8</a>: a palette per lighting condition. What the guide calls NIGHT is their dusk; a dark-room level and a sunlight level are missing.</li>
+    <li><a href="#plate-09">Plate 9</a>: a contrast figure for every layer. Used as a ruler for salience, not as an accessibility requirement.</li>
+    <li><a href="#plate-10">Plate 10</a>: every control drawn in every state, once, kept with the guide. This is their method, and the borrowing with the most effect.</li>
+  </ul>
+  <p>Also worth taking, not drawn: their rule that a range from an assist or planning mode shows only while that mode is on; and their alert record, which carries who acknowledged and when, and whether an alert may be acknowledged or silenced at all.</p>
+</section>
+
+<section id="plates">
+  <h2>Ten plates</h2>
+  <p>Each screen is drawn with the pattern catalog’s kit and follows the guide and the apps where they differ from the rulebook: one frame colour, the lighter dim, and the block in use left in the frame colour with an orange bar beside it (see “Marking the block in use” below). Drawn and checked on a PC at 1080 px; not yet judged on the phone or a wall panel.</p>
+</section>
+
+<section class="plate" id="plate-01">
+  <p class="kicker">Plate 1 · Component · borrow the states</p>
+  <h3>What was asked for, beside what is</h3>
+  <p><span class="who">Theirs</span> the <em>setpoint</em> marker on every bar and dial, and a readout that carries the setpoint next to the value. The marker has four drawn states: value differs, value equal (inside a tolerance), both zero, and being adjusted.</p>
+  <p><span class="who">Ours today</span> the pattern catalog has the pieces: a setpoint bug in sky on a bar (RD-5, CT-4), command and feedback shown apart (CT-3; rule K4, proposed) and a word for the time in between (CT-7). The bug has one look. There is no on-target state and no readout that pairs the two numbers.</p>
+  <figure>
+    <div class="scroll"><img src="plates/01.png" width="1080" height="700" data-full="1080" alt="LCARS mock-up: What was asked for, beside what is" loading="eager"></div>
+    <figcaption><button type="button" class="pill" id="size-01" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>Asked for is sky, measured is tan, side by side, the asked-for number at half size. These are the guide’s existing colour meanings; nothing new is spent.</li><li>Off target: the marker stands clear of the bar. The gap is seen before a digit is read. The state word says what the plant is doing about it.</li><li>On target, inside a stated tolerance: the marker drops onto the bar and shrinks, and the asked-for number goes dim. Nothing is left lit that needs no attention.</li><li>Being set: the old marker dims, the new one is drawn beside it, and the stretch between them is the change being asked for.</li><li>Nothing changes until CONFIRM. Theirs slides the old marker to the new place over 0.3 s on confirm; a still picture cannot show that, and it is optional.</li></ol>
+</section>
+
+<section class="plate" id="plate-02">
+  <p class="kicker">Plate 2 · Component · borrow</p>
+  <h3>Ranges to steer into, ranges to stay out of</h3>
+  <p><span class="who">Theirs</span> the <em>advice</em> layer: one list of ranges and points that every bar, dial and chart draws the same way. <em>Go-to</em> ranges are pills, <em>no-go</em> ranges are square and hatched, a limit point is a thick tick. Each has four looks: hinted, enabled, active, triggered.</p>
+  <p><span class="who">Ours today</span> a limit bar with zone colour on lit segments only (RD-3; rule R3, proposed), a bracket for the normal range (RD-4) and a reference line for a limit (AN-7). The marks have one look each, and nothing tells a range to hold from a range to avoid.</p>
+  <figure>
+    <div class="scroll"><img src="plates/02.png" width="1080" height="890" data-full="1080" alt="LCARS mock-up: Ranges to steer into, ranges to stay out of" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-02" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>A range to steer into has round ends and is sky (asked for). Outline at rest, solid while the value is inside it.</li><li>A range to stay out of has square ends and is hatched. At rest it has no colour at all.</li><li>It takes yellow or red only while the value is inside, and so do the lit segments there. The sidebar block and the footer band follow. This is R3 with a shape added.</li><li>A single limit is a thick tick: reference blue until it is passed.</li><li>While one kind of mark is in play the other kind fades back, so the eye has one thing to judge.</li><li>The same marks on a trend: a dotted pair for the range to hold, a solid line for a limit (rule F2). Their usage rule is worth taking as written: marks that come from an assist or planning mode show only while that mode is on; permanent limits belong to the scale.</li></ol>
+</section>
+
+<section class="plate" id="plate-03">
+  <p class="kicker">Plate 3 · Component · borrow, with one change</p>
+  <h3>Numbers that cannot mislead</h3>
+  <p><span class="who">Theirs</span> the <em>readout</em> stack: leading zeros in the disabled colour (their name: <em>hinted zeros</em>), a reserved sign column, digit-wide dashes for a value that is not available, a frame on a value of low integrity or an invalid one, and a chip naming the sensor. Their developer notes give the reason: a missing value printed as 0 looks like a healthy reading.</p>
+  <p><span class="who">Ours today</span> rules D1, D2, G3 and T1, and in the catalog an outlined tag for EST, MODEL, STALE and NO DATA (AN-8) and dimming for stale data (AL-5). Not defined: a fixed width with dim zeros, dashes for a missing value, doubt about a reading, the sensor’s name.</p>
+  <figure>
+    <div class="scroll"><img src="plates/03.png" width="1080" height="656" data-full="1080" alt="LCARS mock-up: Numbers that cannot mislead" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-03" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>Leading zeros are drawn, dim, and a sign has its own column. A value keeps its width and its place whatever it reads, so a column of them can be compared by position.</li><li>Not available: dashes fill exactly the width the digits would take. Never zeros, never an empty space.</li><li>Stale: the last value stays, dimmed, with its age. An estimate carries EST. A machine that is off says OFF where the value would be.</li><li>The one change. Theirs frames a low-integrity value in yellow and an invalid one in red. Our yellow and red mean caution and warning and nothing else, so doubt is drawn without them: a thin bracket and a tag when integrity is low, dashes and a tag when the value is invalid.</li><li>Which sensor the value comes from, and how far the sensors disagree, as tags by the label. A backup source in use is a tan tag: a fact, not an alert.</li></ol>
+</section>
+
+<section class="plate" id="plate-04">
+  <p class="kicker">Plate 4 · Component · borrow</p>
+  <h3>The level is a shape, the state is its fill</h3>
+  <p><span class="who">Theirs</span> three alert levels with a shape each (alarm a red triangle, warning an orange circle, caution a yellow square) and one icon per state of an alert’s life: unacknowledged, silenced, acknowledged, rectified, rectified but unacknowledged. Flashing runs on one shared clock, so every flashing mark is in phase.</p>
+  <p><span class="who">Ours today</span> two levels by colour and word (A2), advisory proposed as a third (A3); the alert list draws new solid and acknowledged outlined (A6, AL-3); shelved alerts stay visible (A9, proposed, not drawn); colour is never the only carrier (C4, proposed).</p>
+  <figure>
+    <div class="scroll"><img src="plates/04.png" width="1080" height="842" data-full="1080" alt="LCARS mock-up: The level is a shape, the state is its fill" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-04" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>A shape per level: circle advisory, square caution, triangle warning. Today the level’s second carrier is its word. A shape reads faster than a word and still works where the word has no room: a list row, a small glyph, a mark on a plan, a dimmed screen.</li><li>New is solid; acknowledged but still active is an outline (rule A6 as written).</li><li>The state we lack: an alert that came and went before anyone acknowledged it. Theirs keeps it on screen, marked as cleared, until it is acknowledged. Under A6 today it would leave the band unseen.</li><li>Shelved by the operator: hatched and dim, with the time it comes back (rule A9).</li><li>In the list the same shapes lead each row, most severe first. The row says what, how bad and since when; the control acknowledges that row only.</li><li>Naming differs and should stay ours: at sea the order is alarm, warning, caution; ours follows aviation, where WARNING is the top level. Theirs flashes an unacknowledged alarm on a 0.8 s cycle, a warning on 1.6 s and a cleared one on 3.2 s; rule A7 flashes an unacknowledged WARNING only. Worth taking: all of theirs run from one clock, so every flashing mark is lit and dark together.</li></ol>
+</section>
+
+<section class="plate" id="plate-05">
+  <p class="kicker">Plate 5 · Component · borrow</p>
+  <h3>A small instrument in every row</h3>
+  <p><span class="who">Theirs</span> seventeen <em>indicators</em>: miniature versions of the instruments, one small square each, for strips, lists and tiles. They leave the scale out on purpose (no tick marks, no labels, no setpoint), and each one names the full-size instrument it stands for.</p>
+  <p><span class="who">Ours today</span> the catalog has a function strip (FR-7: one key value and one state line per function), a trend strip (RD-8), a dot matrix (RD-11) and a direction glyph “at about the size of the number” (RD-18). Separate patterns at separate sizes: no family of one-line forms, and no stated pairing with the full-size instrument.</p>
+  <figure>
+    <div class="scroll"><img src="plates/05.png" width="1080" height="664" data-full="1080" alt="LCARS mock-up: A small instrument in every row" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-05" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>One glyph per row, as high as the text line, with no scale and no numbers. It answers “how much of the limit, which way, which one” before the value is read.</li><li>A fixed family, one glyph per kind of question: share of a limit, trend, deviation from the middle, level, a bank of on and off states, a direction. The same question always gets the same glyph.</li><li>Where a row has an alert, the glyph is the evidence: the lit segment past the tick. The level’s shape leads the state word (plate 4).</li><li>Each glyph has a full-size counterpart on the screen its row leads to, and is drawn from the same numbers. Stating that pairing, as theirs does, is what keeps the small and the large form from drifting apart.</li></ol>
+</section>
+
+<section class="plate" id="plate-06">
+  <p class="kicker">Plate 6 · Component · borrow</p>
+  <h3>Two more facts for the header: who has control, and is this alive</h3>
+  <p><span class="who">Theirs</span> the top bar’s fixed anatomy, which they make mandatory: navigation, application, page, <em>command status</em> (who has control), alerts, brightness, and a clock whose blinking colon they call a <em>heartbeat</em>: it shows that the screen has not frozen. An instrument that is in command is also drawn in the accent colour.</p>
+  <p><span class="who">Ours today</span> header blocks are for “the facts that change how everything else is read”; the catalog names mode, scope, link state and clock (FR-8), and Tricorder shows LIVE or NO LINK. Who has control is not among them, and nothing says the clock must be seen to tick. L5 (proposed) always show the mode; K6 (proposed) a disabled control says why.</p>
+  <figure>
+    <div class="scroll"><img src="plates/06.png" width="1080" height="690" data-full="1080" alt="LCARS mock-up: Two more facts for the header: who has control, and is this alive" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-06" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>Who has control is said in words in a header block, all the time. Orange when it is here: this is the station in use.</li><li>Control elsewhere: the block names where. The controls stay in their places, dim, with the reason, and one control is live: the one that takes control. Values keep their colours. Theirs recolours an instrument that is in command; our colours already mean something else, so control is said in words.</li><li>The clock shows seconds. A digit that changes every second proves the screen is being drawn, without anything that flashes (rule A7 keeps flashing for an unacknowledged warning).</li><li>Data stopped arriving: the link block says for how long and every value fed by that link dims. The clock still runs, so the reader can tell a live screen with old data from a dead screen.</li></ol>
+</section>
+
+<section class="plate" id="plate-07">
+  <p class="kicker">Plate 7 · Component · borrow the rule, not the look</p>
+  <h3>Three named widths for the left frame</h3>
+  <p><span class="who">Theirs</span> navigation in three forms: <em>regular</em> (opens with full page names), <em>labelled rail</em> (short names, always there) and <em>rail</em> (the most compact), with the instruction to choose by how many pages must be one press away. The top bar has a matching set, including one that withdraws on a passive display and returns on touch.</p>
+  <p><span class="who">Ours today</span> the owner on 2026-11-26: the left frame “takes a lot”. Tricorder starts the sidebar under the picture; MD Viewer thins it to an 18 dp rail that is “shown but not pressed”. Two answers in two apps, no rule for when.</p>
+  <figure>
+    <div class="scroll"><img src="plates/07.png" width="1080" height="650" data-full="1080" alt="LCARS mock-up: Three named widths for the left frame" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-07" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>Full: number, name and state word in every block. For a wide window, and wherever the blocks are the way between views.</li><li>Numbers only: the block is as wide as its number. The name of the view in use moves into the top arm; the blocks still take a press and still take an alert colour. About two thirds of the frame’s width goes back to the content.</li><li>Rail: 18 dp wide, as in MD Viewer today. It shows alert colours and the mark of the view in use, and is not pressed; views change by another control.</li><li>What to take from theirs is the decision rule, written once: which of the three a screen uses follows from the window’s width and from how many views must be one press away. The frame’s proportions and elbows stay ours.</li></ol>
+</section>
+
+<section class="plate" id="plate-08">
+  <p class="kicker">Plate 8 · Principle · adjust</p>
+  <h3>One screen, four lighting conditions</h3>
+  <p><span class="who">Theirs</span> four complete palettes, <em>bright, day, dusk, night</em>, with a brightness control in the top bar that can link several screens. At night everything goes down, not only the chrome: text becomes amber on black (about 10 to 1, computed from their tokens, against 15 to 1 by day), alarm red drops from #E00012 to #B70000, and caution yellow to a dark ochre at about 3 to 1.</p>
+  <p><span class="who">Ours today</span> two frame brightnesses, DAY and NIGHT. NIGHT dims the frame blocks only: “data, alerts and controls do not go through this”. Rule C5 (day and night palettes) is still open in the rulebook.</p>
+  <figure>
+    <div class="scroll"><img src="plates/08.png" width="1080" height="800" data-full="1080" alt="LCARS mock-up: One screen, four lighting conditions" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-08" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>BRIGHT, for sunlight. Not in the guide. Data and labels are pushed toward white, the quietest text moves up a layer so that no text sits below about 7 to 1, and unlit segments are lifted. Theirs goes to a white background here; a black one is canon for us (rule C1), and this is where that choice costs most. It needs trying outdoors on the phone.</li><li>DAY: the guide’s DAY, unchanged.</li><li>DUSK: what the guide calls NIGHT today. The frame rests, everything else is at full strength. The name is the only change.</li><li>NIGHT, for a dark room: the missing level. Data, labels and controls come down a long way (in this drawing to about an eighth of their light, alerts to about half; first guesses), so an alert is still the brightest thing on the screen. The rulebook already quotes the chart standard to the same effect: at night the large areas must go dark while lines and digits stay legible.</li><li>The step is chosen by the operator and shown; it does not change by itself (rule L4). Whether it may follow the time of day is the open question already in OPEN.md.</li></ol>
+</section>
+
+<section class="plate" id="plate-09">
+  <p class="kicker">Plate 9 · Principle · adjust</p>
+  <h3>Give every layer a contrast figure</h3>
+  <p><span class="who">Theirs</span> every colour is a step on one ladder, and every step has a contrast ratio and a job: 1.1 to 1 tints, 1.25 dividers and lines, 1.5 least for disabled text, 3 least for marks that are not text, 4.5 least for body text, 7 preferred for body text, 10 important text. A colour at step 400 is then known to be fit for body text whatever its hue.</p>
+  <p><span class="who">Ours today</span> three salience layers in words (glance, context, study), “each visibly quieter than the one above it”, and one figure from the nuclear guideline (6 to 1 at least, 10 to 1 preferred). No figure per token. Below: each guide colour measured against black.</p>
+  <figure>
+    <div class="scroll"><img src="plates/09.png" width="1080" height="690" data-full="1080" alt="LCARS mock-up: Give every layer a contrast figure" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-09" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>The three layers are there in the numbers: values and alerts near 14 to 1, labels and controls near 9, the quiet layer near 5.5. The ladder would let the guide say so with figures instead of adjectives.</li><li>The guide’s change of dim from #6E5E6E to #8E7E8E moved it from 3.5 to 5.5, across their line for body text. A decision made by eye, confirmed.</li><li>Red is the darkest lit colour by this measure: 6.7 to 1, under half of ordinary tan data and below the frame blocks. Its hue makes up some of that; how much is for the real screen to show. Until then a WARNING should arrive as a solid block with black lettering and a shape, never as red text alone.</li><li>Unlit segments, hairlines and the resting frame sit between 1.25 and 1.65: right for their jobs by their ladder, with nothing to spare. On a phone in daylight they will vanish; the BRIGHT step of plate 8 has to lift them.</li><li>Not proposed: adopting WCAG as a requirement. The owner’s rule is “don’t overindex on accessibility”. The ladder is used here as a ruler for salience, and only that.</li></ol>
+</section>
+
+<section class="plate" id="plate-10">
+  <p class="kicker">Plate 10 · Principle · adjust</p>
+  <h3>Draw every control in every state, once</h3>
+  <p><span class="who">Theirs</span> the method. Each component is drawn in Figma once per state and per palette, then coded to match and compared by screenshot on every change. By their own count the guideline holds more than 6000 variants beyond the 200-odd components coded so far. An application never has to decide what disabled or focused looks like.</p>
+  <p><span class="who">Ours today</span> rules in sentences; three pill states given in numbers in the guide (available, lit, disabled); other states drawn one plate at a time in the catalog (mode selector CT-2, two-step CT-5, inhibited CT-6, in transit CT-7). No sheet shows one control in all its states, and each app has drawn the missing ones for itself.</p>
+  <figure>
+    <div class="scroll"><img src="plates/10.png" width="1080" height="640" data-full="1080" alt="LCARS mock-up: Draw every control in every state, once" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-10" aria-pressed="false">Full size</button><span>The numbers in white rings are the notes below.</span></figcaption>
+  </figure>
+  <ol><li>In the guide today: available (body 72 % to black, label in the colour), on (solid, black label), disabled (off body, dim label, the reason in two or three words).</li><li>In the pattern kit but not in the guide: waiting (asked for, not yet true, so sky and dashed) and armed (the first of two steps, with its countdown).</li><li>Not in the guide: finger down, and keyboard focus. Finger down is drawn in both apps, each with its own amount (Tricorder mixes the body 18 or 25 % toward white, MD Viewer brightens it by 1.3 to 1.5 times). Keyboard focus is drawn nowhere: MD Viewer is driven by keyboard shortcuts and its style sheets define no focus mark. Proposed here: one stated lighter body while the finger is down, orange corner brackets for focus.</li><li>The same sheet for the bar cut into parts and for the list row. A sheet like this per control, kept in the guide’s repository, is the adjustment: the guide stops being only prose, and an app copies a state instead of inventing it.</li></ol>
+</section>
+
+<section id="study">
+  <h2>Marking the block in use</h2>
+  <p>A side question that came up while reading the plates: how the sidebar shows which view is in use. The pattern catalog makes that block wider; Tricorder draws an orange tab inside it. Two sheets tried other marks.</p>
+  <p><strong>Chosen on 2026-12-06:</strong> row B of the second sheet. The block keeps the frame colour and an orange bar stands beside it. The owner’s reason against an orange block: “it’ll get confusing if we have yellow color on a different block”. The ten plates above are drawn this way, and the rule was written into the guide the same day. Tricorder still draws its tab inside the block.</p>
+</section>
+
+<section class="plate" id="block-in-use">
+  <p class="kicker">Study · the block in use</p>
+  <h3>Five ways to mark the block in use</h3>
+  <p><span class="who">The problem</span> on a lit frame the app’s tab has the block’s own orange, so the only thing that differs in shape is the text, moved a little to the left (row 0, first column). Beside a caution block’s yellow the orange tab is there but hard to tell apart (third column).</p>
+  <p><span class="who">Each row is shown</span> on a lit frame; on a resting frame; on a block that is in use and in caution at once; at the cover display’s sizes, where the margin between frame and content is 14 dp instead of 29; and at the numbers-only width.</p>
+  <figure>
+    <div class="scroll"><img src="plates/block-in-use.png" width="1080" height="1700" data-full="1080" alt="LCARS mock-up: Five ways to mark the block in use" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-block-in-use" aria-pressed="false">Full size</button><span>The rows are marked like the notes below.</span></figcaption>
+  </figure>
+  <ol><li><em>A bar beside the block.</em> A separate bar in full orange, one frame gap to the right, as tall as the block. Nothing inside the block changes, and it reads the same on a lit, a resting and an alert-coloured block, at any width. Cost: it stands in the margin between frame and content. That is 14 of 29 dp on the inner display and 10 of 14 on the cover display, where it comes close to the content.</li><li><em>The tab cut free.</em> The tab the app already has, parted from the block by a black gap, so it shows on orange and beside yellow. Nothing leaves the sidebar and no size changes. Cost: the quietest of the five on a lit frame, and the block’s text still moves.</li><li><em>A short elbow.</em> The block grows an arm at its foot, joined by the frame’s own inner curve. The most at home in the look. Cost: a shape to draw instead of a rectangle; on the cover display the arm is 11 dp long; on an alert block it takes the alert colour, so there the shape alone says “in use”.</li><li><em>A hollow block.</em> Outline instead of fill. Colour stays free for alerts, so “in use” and “in caution” never compete, and it is the strongest of the five at a glance. Cost: it opens a hole in the solid frame, and an outline already means “armed” on a pill and “acknowledged” on an alert’s shape.</li><li><em>A round end.</em> The block ends in a rounded cap toward the content.</li></ol>
+</section>
+
+<section class="plate" id="block-in-use-orange">
+  <p class="kicker">Study · the block in use · second sheet</p>
+  <h3>The bar beside the block, with less orange</h3>
+  <p><span class="who">The question</span> in the guide orange means focus: the view in use, where the reader is, the current item, the main action. It is not kept for “in use” alone. What the sidebar decides is how much orange a screen carries: a whole lit block of it, or only the mark.</p>
+  <p><span class="who">The rows</span> A to C are the bar you chose: with the block in orange, with the block left in the frame colour, and with no orange at all. D and E are the tab inside the block: as Tricorder has it, and with the block left in the frame colour.</p>
+  <figure>
+    <div class="scroll"><img src="plates/block-in-use-orange.png" width="1080" height="1432" data-full="1080" alt="LCARS mock-up: The bar beside the block, with less orange" loading="lazy"></div>
+    <figcaption><button type="button" class="pill" id="size-block-in-use-orange" aria-pressed="false">Full size</button><span>The rows are marked like the notes below.</span></figcaption>
+  </figure>
+  <ol type="A"><li>As on the first sheet: the block is orange and so is the bar. “In use” is said twice, and the largest orange thing on the screen is the sidebar block, not the main action.</li><li>The block stays in the frame colour and only the bar is orange. The mark looks the same beside a lit block, a resting block and a caution block. Every block keeps the one frame colour that means nothing, and the only colours a block can take are alert colours. Cost: seen from a distance, a bar says less than a whole orange block.</li><li>No orange. The bar is the lit frame colour, also on a resting frame, and orange is left to the current item and the main action. Cost: on a lit frame the bar differs from the blocks by position alone.</li><li>The tab inside the block, as the app has it now.</li><li>The same tab with the block left in the frame colour. On a lit frame the tab now shows, which was the weakness of row D, and nothing stands in the margin. Beside caution yellow it is still the weakest case.</li></ol>
+</section>
+
+<section id="theirs">
+  <h2>Theirs, for reference</h2>
+  <p>Captured on 2026-12-06 from OpenBridge’s public demo and component gallery (openbridge-demo.web.app, openbridge-storybook.web.app). The design is theirs, published under open licences.</p>
+  <div class="shots">
+    <figure><div class="scroll"><img src="source/theirs/openbridge-demo-night.png" alt="Their demo application, night palette" loading="lazy"></div><figcaption>Their demo application, night palette</figcaption></figure>
+    <figure><div class="scroll"><img src="source/theirs/openbridge-demo-day.png" alt="The same screen, day palette" loading="lazy"></div><figcaption>The same screen, day palette</figcaption></figure>
+    <figure><div class="scroll"><img src="source/theirs/openbridge-readouts.png" alt="Their readouts: setpoint pairs, data quality, missing values, sensor chips, a list with alert frames" loading="lazy"></div><figcaption>Their readouts: setpoint pairs, data quality, missing values, sensor chips, a list with alert frames</figcaption></figure>
+    <figure><div class="scroll"><img src="source/theirs/openbridge-alerts.png" alt="Their alert icons by level and state, alert frames, an alert list and an alert card" loading="lazy"></div><figcaption>Their alert icons by level and state, alert frames, an alert list and an alert card</figcaption></figure>
+  </div>
+</section>
+
+<section id="not">
+  <h2>What to leave</h2>
+  <ul>
+    <li><strong>The look.</strong> Borderless grey cards and small mixed-case labels are the opposite of the guide, and the thread’s main complaints are about exactly that.</li>
+    <li><strong>Alert names and order.</strong> At sea: alarm, warning, caution. The guide follows aviation, where WARNING is the top level. Mixing them puts one word at two levels.</li>
+    <li><strong>Colour for “in command”.</strong> They recolour whatever the operator controls. The guide’s colours already say what a value is; control is better said in words (plate 6).</li>
+    <li><strong>Green for “running”.</strong> They have it. Rule C2 says no.</li>
+    <li><strong>Three flash rates for three levels.</strong> Rule A7 keeps flashing for one case. Their shared clock is the part worth having.</li>
+    <li><strong>The widget set</strong> of forms, keyboards, calendars and chat. Conventional, and not what the apps are short of.</li>
+    <li><strong>WCAG as a requirement.</strong> The owner’s rule is not to overindex on accessibility.</li>
+  </ul>
+</section>
+
+<section id="thread">
+  <h2>What the thread adds</h2>
+  <p>Hacker News item 50778049, all 66 comments read, paraphrased.</p>
+  <ul>
+    <li>The main dispute is contrast. One side: grey on grey with thin lines is unreadable in sun and storm, and aircraft displays are the model. The other: a bridge must stay dark at night, and there are four palettes with a brightness control. Both are right about different palettes.</li>
+    <li>Several say data and controls cannot be told apart, and that borders help the eye sort a panel.</li>
+    <li>One points at the demo: small text has to be read quickly to learn what the big number means. The guide’s label rule is the fix.</li>
+    <li>One asks whether the brightest marks are the important ones, since tick marks outshine the value in places. Plate 9 asks that of the guide’s own colours.</li>
+    <li>Touch screens against physical controls, with the 2017 destroyer collision as the example: the case the rulebook already cites for always showing who has control.</li>
+    <li>Praise is mostly for the four brightness levels and for fixing states, focus and contrast in the component library.</li>
+    <li>One calls it a poor copy of LCARS.</li>
+  </ul>
+</section>
+
+<section id="read">
+  <h2>What was read, and how</h2>
+  <dl class="src">
+    <div><dt>Hacker News thread</dt><dd>All 66 comments, fetched directly.</dd></div>
+    <div><dt>openbridge.no</dt><dd>All 26 pages, fetched directly. A thin site: the guideline itself lives in Figma and in code.</dd></div>
+    <div><dt>Figma file OpenBridge 6.1</dt><dd>The page list, the palette page in full, and the header frames of three component pages. Read through the file’s own viewer without an account; its text is drawn on a canvas, so it was read from screen captures. Figma refused a headless browser, and that was not worked around.</dd></div>
+    <div><dt>Figma files Application patterns and Alerts</dt><dd>Sampled: the top bar and navigation frames of the first, and of the second the first column in full (philosophy, priority, life cycle, flashing). The other seven case files were not opened.</dd></div>
+    <div><dt>Their code repository</dt><dd>Cloned at the commit of 2026-12-04 and read as text: the component list, the tokens for all four palettes, and the documents on readouts, setpoints, the advice system, indicators, alerts and flashing.</dd></div>
+    <div><dt>Their component gallery and demo</dt><dd>The index of 2930 entries read in full; about 25 components and the demo captured in day, dusk and night.</dd></div>
+  </dl>
+</section>
+
+<section id="ours">
+  <h2>Our side</h2>
+  <ul>
+    <li>The long form is the rulebook (draft v0.4) with the pattern catalog, kept inside the KSP panel’s repository. It has no repository or remote of its own. The app guide has both.</li>
+    <li>The rulebook and the catalog were not changed. The guide changed on 2026-12-06: the mark for the view in use, “size and place follow use”, and the round-ends rule removed.</li>
+    <li>The catalog is strong on lines, tables and time. For angles it has a polar plot and a wind barb, and nothing for a steered angle or for motion relative to a vehicle. The six new indicators are a first answer to that.</li>
+    <li>The catalog already holds several of these pieces: a setpoint bug, a range bracket, honesty tags, a function strip, a direction glyph. Each plate’s “Ours today” line says what exists and what would be new.</li>
+    <li>The BRIGHT and NIGHT levels in plate 8 are first guesses, not measured ones.</li>
+  </ul>
+</section>
+
+<footer>What builds this page is in the folder source beside it. Captions paraphrase OpenBridge; only its own names for things are kept.</footer>
+</main>
+<script>
+  // "Full size" shows a screen at its drawn width and lets it scroll sideways inside its own box
+  document.querySelectorAll("figure .pill").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var fig = b.closest("figure"), img = fig.querySelector("img"), on = fig.classList.toggle("full");
+      img.style.width = on ? img.getAttribute("data-full") + "px" : "";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Fit width" : "Full size";
+    });
+  });
+</script>
+</body>
+</html>
