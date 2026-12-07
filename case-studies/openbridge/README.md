@@ -12,8 +12,9 @@ thinking with the LCARS guide and rulebook (December 2026) and holds:
 
 ## Rebuilding it
 
-`source/` holds what draws the page. `kit.js` there is a copy of the pattern catalog's drawing
-kit; the font is this repository's `tokens/Antonio.ttf`. Needs Node and Chrome or Edge.
+`source/` holds what draws the page, with the pattern catalog's drawing kit
+(`docs/catalog/kit.js`) and this repository's font (`tokens/Antonio.ttf`). Needs Node and Chrome
+or Edge.
 
 ```
 cd source

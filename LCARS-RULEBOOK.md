@@ -1,6 +1,6 @@
 # LCARS operational display rulebook
 
-A design language for working displays that look like they belong on the show and that you can actually fly by. It was worked out on the KSP Ops panel (`static/ops.js`) and is meant to carry over to other displays, starting with Home Assistant.
+A design language for working displays that look like they belong on the show and that you can actually fly by. It was worked out on the KSP Ops panel (`static/ops.js` in that panel's own repository) and is meant to carry over to other displays, starting with Home Assistant.
 
 **Status: draft v0.4 (2026-11-23).** Illustrated examples: `docs/rulebook-plates.html` (published at https://claude.ai/artifact/X5QejuZ7LcpqMFkrjV4pEM) and the pattern catalog in `docs/catalog/` (eighteen screens, half house systems and half science displays, with a named pattern index in `docs/catalog/patterns.js`).
 
@@ -455,7 +455,7 @@ The original list, for future iterations:
 
 ## Appendix A: palette
 
-Every colour token in `static/ops.js`, including the ones not yet used, so new work picks from a known set instead of inventing colours. "Uses" counts references in `ops.js` as of 2026-09-28.
+Every colour token in the KSP Ops panel's `static/ops.js`, including the ones not yet used, so new work picks from a known set instead of inventing colours. "Uses" counts references in `ops.js` as of 2026-09-28.
 
 | Token | Hex | Role | Uses |
 |---|---|---|---|

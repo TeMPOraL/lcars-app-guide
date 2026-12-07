@@ -1,6 +1,6 @@
 "use strict";
-/* Helpers for the OpenBridge-versus-LCARS mock-ups, on top of the pattern-catalog kit (kit.js, copied from
- * E:\ClaudeKSP\lcars\docs\catalog on 2026-12-06).
+/* Helpers for the OpenBridge-versus-LCARS mock-ups, on top of the pattern catalog's kit
+ * (docs/catalog/kit.js).
  *
  * Follows the app guide (E:\ClaudeProjects\lcars-app-guide\GUIDE.md) where it differs from the rulebook:
  *   - one frame colour (steel) that means nothing; a block takes a colour only to say something
