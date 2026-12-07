@@ -1,0 +1,272 @@
+<title>LCARS Pattern Catalog</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+  /* Layout: one dark column. Prose at reading width on the left edge; plates break out to the full 1320 px so they show near native size. */
+  :root {
+    color-scheme: dark;
+    --bg: #000000; --ink: #EADFCF; --muted: #A596A5; --rule: #3A2F3A; --panel: #14101A;
+    --orange: #FF9900; --tan: #FFCC99; --lilac: #CC99CC; --blue: #9999FF; --sky: #99CCFF; --yellow: #FFCC33; --red: #FF5555;
+    --display: Antonio, "Arial Narrow", "Helvetica Neue", sans-serif;
+    --body: Barlow, "Segoe UI", system-ui, sans-serif;
+  }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font: 16px/1.6 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+  main { max-width: 1320px; margin: 0 auto; display: grid; gap: 64px; }
+  main > * { min-width: 0; }
+  h1, h2, h3, .kicker, .id, nav a, th, .pill { font-family: var(--display); font-weight: 700; text-transform: uppercase; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1; color: var(--orange); margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+  h2 { font-size: 30px; line-height: 1.1; color: var(--tan); margin: 0; letter-spacing: 0.02em; text-wrap: balance; }
+  h3 { font-size: 19px; color: var(--lilac); margin: 0; letter-spacing: 0.05em; }
+  p { margin: 0; max-width: 72ch; }
+  a { color: var(--sky); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .kicker { font-size: 14px; letter-spacing: 0.09em; color: var(--lilac); }
+  .muted { color: var(--muted); }
+  header { display: grid; gap: 14px; }
+  section { display: grid; gap: 20px; }
+  section > * { min-width: 0; }
+  .band { border-top: 4px solid var(--lilac); padding-top: 14px; }
+  .band.home { border-color: var(--tan); } .band.sci { border-color: var(--blue); }
+
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav a { background: var(--panel); color: var(--tan); text-decoration: none; padding: 5px 14px 4px; border-radius: 999px; font-size: 14px; letter-spacing: 0.06em; }
+  nav a:hover { background: var(--rule); }
+
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 40px; }
+  .cols > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  dl.rules { margin: 0; display: grid; gap: 9px; }
+  dl.rules > div { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: baseline; }
+  dl.rules dt { font-family: var(--display); font-weight: 700; color: var(--orange); font-size: 17px; letter-spacing: 0.04em; }
+  dl.rules dd { margin: 0; }
+  dl.rules dd b { color: var(--tan); font-weight: 600; }
+  .src { color: var(--muted); font-size: 14px; }
+  .status { font-family: var(--display); font-size: 12px; letter-spacing: 0.08em; color: var(--bg); background: var(--lilac); padding: 1px 7px; border-radius: 999px; vertical-align: 2px; margin-left: 6px; }
+  .status.adopted { background: var(--tan); } .status.open { background: var(--sky); }
+
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 640px; width: 100%; max-width: 1040px; }
+  th { text-align: left; font-size: 13px; letter-spacing: 0.08em; color: var(--lilac); padding: 6px 14px 6px 0; border-bottom: 1px solid var(--rule); }
+  td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td:first-child { color: var(--tan); font-weight: 500; }
+
+  .family { display: grid; gap: 10px; }
+  ul.patterns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 8px 32px; }
+  ul.patterns li { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: baseline; padding-top: 7px; border-top: 1px solid var(--rule); }
+  ul.patterns .id { color: var(--orange); font-size: 16px; letter-spacing: 0.04em; }
+  ul.patterns .name { font-family: var(--display); font-weight: 700; text-transform: uppercase; color: var(--tan); font-size: 16px; letter-spacing: 0.04em; }
+  ul.patterns .desc { display: block; color: var(--ink); font-size: 15px; line-height: 1.45; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .chip { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: 0.06em; padding: 1px 8px 0; border-radius: 999px; background: var(--rule); color: var(--tan); text-decoration: none; }
+  a.chip:hover { background: var(--lilac); color: #000; }
+  .chip.none { background: none; color: var(--muted); padding-left: 0; }
+
+  .plate-sec { display: grid; gap: 16px; scroll-margin-top: 16px; }
+  .plate-head { display: grid; gap: 8px; }
+  .plate { overflow-x: auto; background: #000; }
+  .plate svg { width: 100%; height: auto; min-width: 820px; }
+  .plate.portrait svg { width: min(100%, 720px); min-width: 0; margin: 0; }
+  .plate.squarish svg { width: min(100%, 1000px); min-width: 700px; }
+  .plate.actual svg { width: auto; min-width: 0; max-width: none; }
+  .variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .variants figure { margin: 0; display: grid; gap: 6px; min-width: 0; max-width: 640px; }
+  .variants svg { width: 100%; height: auto; }
+  .variants figcaption { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; font-size: 13px; color: var(--muted); }
+  .pill { border: 0; cursor: pointer; background: var(--rule); color: var(--tan); font-size: 12px; letter-spacing: 0.08em; padding: 3px 12px 2px; border-radius: 999px; justify-self: start; }
+  .pill[aria-pressed="true"] { background: var(--tan); color: #000; }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px 40px; }
+  .notes > div { display: grid; gap: 8px; align-content: start; min-width: 0; }
+  dl.used { margin: 0; display: grid; gap: 7px; }
+  dl.used > div { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: baseline; }
+  dl.used dt a { font-family: var(--display); font-weight: 700; color: var(--orange); font-size: 15px; letter-spacing: 0.04em; text-decoration: none; }
+  dl.used dd { margin: 0; font-size: 15px; line-height: 1.45; }
+  dl.used dd b { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.04em; color: var(--tan); margin-right: 6px; }
+  ol.open { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 78ch; }
+  #err { color: var(--red); font-family: monospace; white-space: pre-wrap; }
+  @media (max-width: 480px) { ul.patterns { grid-template-columns: 1fr; } dl.rules > div { grid-template-columns: 44px 1fr; } }
+</style>
+
+<main>
+  <header>
+    <div class="kicker">Companion to LCARS-RULEBOOK.md · draft v0.4 · 23 November 2026</div>
+    <h1>LCARS Pattern Catalog</h1>
+    <p>Eighteen working screens in the house style: fully functional, nothing decorative, built to control-room and flight-deck practice, and still plainly LCARS. Nine are house systems; nine are science and engineering displays. Each one is taken apart into named patterns, so that future projects can pick parts off the shelf.</p>
+    <p class="muted">The data on every plate is synthetic but computed from a model, so sums add up and the physics holds. Everything new in this edition is a proposal until you have judged it on a real screen.</p>
+    <p id="progress" class="kicker" style="color:var(--sky)" hidden></p>
+    <nav aria-label="Contents">
+      <a href="#standard">The standard</a><a href="#wider">Beyond the cockpit</a><a href="#numbers">Numbers</a><a href="#patterns">Pattern index</a><a href="#home">House plates</a><a href="#science">Science plates</a><a href="#open">Open questions</a>
+    </nav>
+  </header>
+
+  <section id="standard">
+    <div class="band"><div class="kicker">Unchanged</div><h2>The standard</h2></div>
+    <p>The five principles from the Ops panel work carry over without change. Every pattern below serves at least one of them, and where a pattern and a principle disagree, the principle wins.</p>
+    <dl class="rules">
+      <div><dt>1</dt><dd><b>Function over form.</b> Every pixel has a job. Decoration that carries no data is removed.</dd></div>
+      <div><dt>2</dt><dd><b>The shape tells the truth.</b> A picture reads correctly at a glance, with no mental correction. A calm day looks calm.</dd></div>
+      <div><dt>3</dt><dd><b>Least effort for the critical.</b> What matters most right now sits where it costs the least eye movement, and never moves.</dd></div>
+      <div><dt>4</dt><dd><b>Obviously LCARS.</b> It could be on screen in the show. The canon look is the constraint the other four work inside.</dd></div>
+      <div><dt>5</dt><dd><b>Read at a glance, reward study.</b> Critical values and alerts read instantly; detail is welcome as long as it stays quieter than they are.</dd></div>
+    </dl>
+  </section>
+
+  <section id="wider">
+    <div class="band"><div class="kicker">Proposed in v0.4</div><h2>What changes beyond the cockpit</h2></div>
+    <p>The first rulebook grew out of one flight display, so it knew about tapes, trajectories and a single operator at a desk. A house and a laboratory need things it had no rules for: screens at different depths, machines drawn as diagrams, brightness-mapped fields, and controls that act on the real world. These are the additions, each traced to the source it comes from.</p>
+    <div class="cols">
+      <div>
+        <h3>Hierarchy</h3>
+        <dl class="rules">
+          <div><dt>H1</dt><dd><b>Every screen declares its level:</b> 1 overview, 2 subsystem, 3 equipment, 4 diagnostics. Level 2 is where the work is done, so it is designed first. <span class="src">High-performance HMI practice.</span></dd></div>
+          <div><dt>H2</dt><dd><b>The critical functions are always visible,</b> in a fixed order, one value and one state word each, dark when nominal. <span class="src">NUREG-0700 5.1, the safety parameter display.</span></dd></div>
+          <div><dt>H3</dt><dd><b>Rest and wake belong to Level 1.</b> Deeper screens are opened on purpose, so they open awake.</dd></div>
+        </dl>
+        <h3>Diagrams</h3>
+        <dl class="rules">
+          <div><dt>M1</dt><dd><b>Schematic, not picture.</b> No perspective, shading or idle animation. Running is solid, stopped is outline, with a word. <span class="src">NUREG-0700 1.2.8-1.</span></dd></div>
+          <div><dt>M2</dt><dd><b>Values live where they are measured,</b> on the pipe or the wire, not in a table beside it.</dd></div>
+          <div><dt>M3</dt><dd><b>Flow is drawn honestly:</b> chevrons only where something flows, width in proportion or not at all.</dd></div>
+          <div><dt>M4</dt><dd><b>Plans carry marks, not paint.</b> Fixed orientation, walls in reference blue, state as small marks.</dd></div>
+          <div><dt>M5</dt><dd><b>Exploded views keep one axis</b> and share their callout numbers with a table.</dd></div>
+          <div><dt>M6</dt><dd><b>Graphs hold still.</b> A node keeps its place; link quality is line weight and style.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Fields and scales</h3>
+        <dl class="rules">
+          <div><dt>F1</dt><dd><b>Field ramps rise steadily in brightness and contain no alert hue.</b> Black, violet, tan, white. <span class="src">Crameri 2020; Moreland 2016.</span></dd></div>
+          <div><dt>F2</dt><dd><b>A limit on a field is a line,</b> never a change of colour.</dd></div>
+          <div><dt>F3</dt><dd><b>A field comes with its marginals:</b> the slice at the cursor and the profile over time, which is where numbers are read.</dd></div>
+          <div><dt>F4</dt><dd><b>Log scales look log:</b> decades ticked and named.</dd></div>
+          <div><dt>F5</dt><dd><b>A model overlays the measurement,</b> sky and dashed over tan. The difference between them gets a number.</dd></div>
+          <div><dt>C9</dt><dd><b>True colour only where colour is the measurement,</b> and only inside a bounded strip.</dd></div>
+        </dl>
+        <h3>Time and text</h3>
+        <dl class="rules">
+          <div><dt>T6</dt><dd><b>One time axis.</b> Past on the left in tan, one orange NOW line, future on the right in sky. Where the other axis is geography or a calendar, time runs down the page instead.</dd></div>
+          <div><dt>T7</dt><dd><b>Size text by viewing distance.</b> Height = distance × arcminutes ÷ 3438. <span class="src">NUREG-0700 1.3.1-4.</span></dd></div>
+          <div><dt>C8</dt><dd><b>Orange is focus:</b> NOW, the selection, the recommended row. Never a third alert level.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Controls</h3>
+        <dl class="rules">
+          <div><dt>K3</dt><dd><b>Touch targets at least 10 mm, 3 mm apart, acting on release.</b> <span class="src">NUREG-0700 11.3.2.3.6.</span></dd></div>
+          <div><dt>K4</dt><dd><b>Command and feedback are separate</b> until they agree: asked-for in sky, actual in tan, and a word for the state in between.</dd></div>
+          <div><dt>K5</dt><dd><b>Consequential actions take two steps:</b> arm, then confirm by name, with a visible timeout. <span class="src">NUREG-0700 7.3.3; NASA-STD-3001 F.4.3.2.</span></dd></div>
+          <div><dt>K6</dt><dd><b>An inhibited control says why,</b> and does not fire by itself when the block clears.</dd></div>
+          <div><dt>K7</dt><dd><b>Round ends mean touch.</b> Pills and numbered sidebar blocks are operable; everything rectangular is information.</dd></div>
+          <div><dt>K8</dt><dd><b>A mode selector shows every mode,</b> the current one lit.</dd></div>
+        </dl>
+        <h3>Alerts</h3>
+        <dl class="rules">
+          <div><dt>A6</dt><dd><b>New, acknowledged and cleared look different:</b> solid, outlined, gone from the band. <span class="src">NUREG-0700 4.2.3-1.</span></dd></div>
+          <div><dt>A7</dt><dd><b>Almost nothing flashes.</b> Only an unacknowledged warning's marker, at 2 to 3 Hz, never text. <span class="src">NUREG-0700 1.3.10.</span></dd></div>
+          <div><dt>A8</dt><dd><b>The alert list is the second place.</b> Nobody scrolls to find a warning.</dd></div>
+          <div><dt>A9</dt><dd><b>Silenced alerts stay visible,</b> dim, with the time they return.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="band"><div class="kicker">From the source check</div><h2>Numbers to design by</h2></div>
+    <p>What the standards actually say, where a number exists. Sources marked <em>secondary</em> were paywalled and are known through practitioner summaries only.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Question</th><th>Figure</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>How tall must text be?</td><td>16 arcminutes at least, 20 to 22 for reading. At 0.7 m that is 3.3 and 4.5 mm; at 4 m, 19 and 26 mm.</td><td>NUREG-0700 1.3.1-4</td></tr>
+          <tr><td>How much contrast?</td><td>6:1 at least, 10:1 preferred.</td><td>NUREG-0700 11.3.1.4.1-2</td></tr>
+          <tr><td>How many colours?</td><td>7 to 10 can be told apart; flight decks call 6 or fewer good practice; the ISS standard prefers 5. The role palette uses 8.</td><td>NUREG-0700 1.3.8-7 · AC 25-11A 31.c(5) · SSP 50313 B.2</td></tr>
+          <tr><td>How much may be highlighted when all is well?</td><td>About 10 % of items.</td><td>NUREG-0700 1.3.9</td></tr>
+          <tr><td>How full may a screen be?</td><td>Half its area at most; a quarter if it is mostly text and numbers.</td><td>NUREG-0700 1.5-8</td></tr>
+          <tr><td>How big is a touch target?</td><td>10 to 22 mm, 3 to 6 mm apart, acting on release, feedback within 100 ms.</td><td>NUREG-0700 11.3.2.3.6</td></tr>
+          <tr><td>What may flash, and how fast?</td><td>Only an unacknowledged alarm's marker. One rate: 2 to 3 Hz, half on, half off. Stoppable.</td><td>NUREG-0700 1.3.10 · IMO MSC.191(79) 5.5.4 · NASA-STD-3001 F.5.11</td></tr>
+          <tr><td>How bright at night?</td><td>Large coloured areas about 1.3 cd/m², against 80 by day. Thin lines and digits may stay bright.</td><td>IHO S-52 §2</td></tr>
+          <tr><td>How often may it alarm?</td><td>A plant operator can handle about one alarm per ten minutes. A house should manage with one caution a week.</td><td>ISA-18.2 (secondary)</td></tr>
+          <tr><td>What do the alert levels mean?</td><td>Warning: aware now, act now. Caution: aware now, act later. Advisory: aware, may act later. Red, yellow, and for advisory anything but red or green; NASA uses blue.</td><td>14 CFR 25.1322 · NASA-STD-3001 F.6.4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="patterns">
+    <div class="band"><div class="kicker">The shelf</div><h2>Pattern index</h2></div>
+    <p>Every pattern has an identifier, a name and a job. The tags show which plates use it; follow one to see the pattern at work. A pattern with no tag has been named but not yet drawn here; the moving tape, for one, lives on the Ops panel.</p>
+    <div id="pattern-index" style="display:grid;gap:28px"></div>
+  </section>
+
+  <section id="home">
+    <div class="band home"><div class="kicker">Plates H1 to H9</div><h2>House systems</h2></div>
+    <p>One house seen through nine screens at four depths, most of them at the same moment: 20:26 on 23 November, 1.8 °C outside. Compartment names, temperatures and scheduled events agree between plates. The alerts do not: each plate stages its own case, so that between them they show a caution, several advisories and the quiet state. The power plate is set at noon in May, because there is no solar surplus on a November evening.</p>
+  </section>
+  <div id="plates-home" style="display:grid;gap:72px"></div>
+
+  <section id="science">
+    <div class="band sci"><div class="kicker">Plates S1 to S9</div><h2>Science and engineering</h2></div>
+    <p>Displays for things that are not on a home-automation list: signals, spectra, fields, machines taken apart. These lean toward study, and they test the parts of the language that house screens rarely need.</p>
+  </section>
+  <div id="plates-science" style="display:grid;gap:72px"></div>
+
+  <section id="open">
+    <div class="band"><div class="kicker">Your call</div><h2>Open questions</h2></div>
+    <ol class="open">
+      <li><strong>Which additions to adopt.</strong> H, M, F, K, T and A rules above are all proposals. The quickest way through is to mark each plate: keep, change, or drop.</li>
+      <li><strong>Frame loudness is still open</strong> (canon-bright or muted when awake). Every plate here is drawn bright; H1 shows the at-rest treatment.</li>
+      <li><strong>The colour for commanded actions</strong> (rule C7) is still unchosen. These plates use sky for anything asked for but not yet true, which may be all that is needed.</li>
+      <li><strong>Eight data colours, or six?</strong> The palette is within the nuclear guideline and above the flight-deck one. No single plate needs all eight.</li>
+      <li><strong>Motion.</strong> Nothing here moves. For video work, a rule is needed for what may animate without faking data: values changing, a reveal on power-up, a sweep that is a real scan.</li>
+      <li><strong>Scale.</strong> As before, sizes are only right when judged on the screen and at the distance they are meant for.</li>
+    </ol>
+  </section>
+  <div id="err"></div>
+</main>
+
+<script>
+/*__SCRIPTS__*/
+</script>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id), E = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  try { await Promise.all([document.fonts.load("700 20px Antonio"), document.fonts.load("600 20px Antonio")]); } catch (e) {}
+  const order = (p) => (p.half === "home" ? 0 : 100) + parseInt(p.id.slice(1), 10);
+  PLATES.sort((a, b) => order(a) - order(b));
+  if (PLATES.length < 18) { const pr = $("progress"); pr.hidden = false; pr.textContent = `In progress · ${PLATES.length} of 18 plates drawn so far: ${PLATES.map((p) => p.id.toUpperCase()).join(" ")}`; }
+  const seen = {};
+  for (const p of PLATES) for (const id of Object.keys(p.patterns || {})) (seen[id] = seen[id] || []).push(p.id);
+
+  // pattern index
+  $("pattern-index").innerHTML = PATTERN_FAMILIES.map(([fam, name, blurb]) => {
+    const items = Object.entries(PATTERNS).filter(([id]) => id.startsWith(fam + "-")).map(([id, [nm, desc]]) =>
+      `<li id="${id}"><span class="id">${id}</span><span><span class="name">${E(nm)}</span><span class="desc">${E(desc)}</span><span class="chips">` +
+      ((seen[id] || []).map((pid) => `<a class="chip" href="#${pid}">${pid.toUpperCase()}</a>`).join("") || `<span class="chip none">not yet drawn</span>`) + `</span></span></li>`).join("");
+    return `<div class="family"><h3>${E(name)}</h3><p class="muted">${E(blurb)}</p><ul class="patterns">${items}</ul></div>`;
+  }).join("");
+
+  // plates
+  const draw = (p, v) => { let out; try { if (v && v.theme) LC.theme(v.theme); out = p.render(v); } catch (e) { out = `<pre style="color:#f55">${E(p.id + ": " + e.message)}</pre>`; } LC.theme("bright"); return out; };
+  for (const p of PLATES) {
+    const shape = p.H > p.W ? " portrait" : p.W / p.H < 1.3 ? " squarish" : "";
+    const used = Object.entries(p.patterns || {}).map(([id, note]) => `<div><dt><a href="#${id}">${id}</a></dt><dd><b>${E((PATTERNS[id] || ["?"])[0])}</b>${E(note)}</dd></div>`).join("");
+    const rules = (p.rules || []).map(([id, note]) => `<div><dt>${E(id)}</dt><dd>${E(note)}</dd></div>`).join("");
+    const vars = (p.variants || []).map((v) => `<figure>${draw(p, v)}<figcaption>${E(v.name)}</figcaption></figure>`).join("");
+    const sec = document.createElement("section");
+    sec.className = "plate-sec"; sec.id = p.id;
+    sec.innerHTML = `<div class="plate-head"><div class="kicker">Plate ${p.id.toUpperCase()} · ${E(p.kicker || "")}</div><h2>${E(p.title)}</h2><p>${E(p.intro || "")}</p></div>` +
+      `<button class="pill" type="button" aria-pressed="false" id="btn-${p.id}">Actual size</button>` +
+      `<div class="plate${shape}" tabindex="0">${draw(p)}</div>` + (vars ? `<div class="variants">${vars}</div>` : "") +
+      `<div class="notes"><div><h3>Patterns in use</h3><dl class="used">${used}</dl></div><div><h3>Rules at work</h3><dl class="rules">${rules}</dl></div></div>`;
+    $(p.half === "home" ? "plates-home" : "plates-science").appendChild(sec);
+    const btn = sec.querySelector("button"), box = sec.querySelector(".plate"), svg = box.querySelector("svg");
+    btn.addEventListener("click", () => { const on = box.classList.toggle("actual"); btn.setAttribute("aria-pressed", on); if (svg) { if (on) { svg.setAttribute("width", p.W); svg.setAttribute("height", p.H); } else { svg.removeAttribute("width"); svg.removeAttribute("height"); } } });
+  }
+  // in-page links: scroll without relying on the host passing the hash through
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest('a[href^="#"]'); if (!a) return;
+    const t = document.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
+    ev.preventDefault(); t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+})().catch((e) => { document.getElementById("err").textContent = String(e && e.stack || e); });
+</script>

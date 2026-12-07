@@ -2,7 +2,9 @@
 
 A design language for working displays that look like they belong on the show and that you can actually fly by. It was worked out on the KSP Ops panel (`static/ops.js`) and is meant to carry over to other displays, starting with Home Assistant.
 
-**Status: draft v0.3 (2026-09-28).** Illustrated examples: `docs/rulebook-plates.html` (published at https://claude.ai/artifact/X5QejuZ7LcpqMFkrjV4pEM). Rules will change as they are tried on real screens. Each rule is marked:
+**Status: draft v0.4 (2026-11-23).** Illustrated examples: `docs/rulebook-plates.html` (published at https://claude.ai/artifact/X5QejuZ7LcpqMFkrjV4pEM) and the pattern catalog in `docs/catalog/` (eighteen screens, half house systems and half science displays, with a named pattern index in `docs/catalog/patterns.js`).
+
+v0.4 widens the rulebook beyond the flight deck. Everything it adds is **[PROPOSED]** until the user has judged it on the catalog plates. A rule followed by a source in square brackets was checked against that source in November 2026; see *Sources to mine next* for what was read and what was not. Rules will change as they are tried on real screens. Each rule is marked:
 
 - **[ADOPTED]** — decided by the user, or proven on the Ops panel and approved.
 - **[PROPOSED]** — drawn from the sources below or from Claude's judgement, not yet judged against a real example. Treat as a strong default, not law.
@@ -36,6 +38,27 @@ Every rule below serves one or more of these. If a rule ever works against them,
 3. **Least effort for the critical.** The most important real-time information goes where it costs the least eye and head movement, and the operator never has to search for it.
 4. **Obviously LCARS.** It must look like it could be on screen in the show, with no out-of-universe wording. The canon look is a constraint that the first three principles work inside, not a veneer on top.
 5. **Read at a glance, reward study.** A display works at two distances. At a glance, the critical values and any alert read instantly (aviation and industrial practice). On study, the same display yields detail: context, history, limits, relationships (Tufte's "micro/macro" reading, where the eye moves freely between the whole and the detail). Detail is welcome as long as it is *quieter* than the glance layer and never masks a critical value or alert. See the salience layers in section 4b.
+
+---
+
+## 0b. Display hierarchy
+
+**H1 [PROPOSED] Every screen declares its level.** A set of displays is built in four levels, and each screen belongs to exactly one:
+
+| Level | Job | Read from | Operable? | House example | Catalog plate |
+|---|---|---|---|---|---|
+| 1 Overview | Is anything wrong, where, what happens next. The whole span of control on one screen. | Across the room | Navigation only | Master systems | H1 |
+| 2 Subsystem | Run one subsystem: its values in context, its controls. Where almost all actions are taken. | Arm's length | Yes | Power, air, access | H2, H4, H5 |
+| 3 Equipment | One machine in detail: schematic, every measured point. For diagnosis. | Arm's length, studied | Sparingly | Heat plant | H3 |
+| 4 Diagnostics | The system watching itself: links, logs, tables. | Studied | Rarely | Mesh diagnostics | H6 |
+
+Design Level 2 first (it is where the work is done), then derive Level 1 from it. An alert on Level 1 leads to the Level 2 or 3 screen that shows its evidence.
+*Why:* the high-performance HMI tradition found that operators given only equipment-level schematics lose the overall picture, and operators given only an overview cannot act. *Source:* ISA-101 practice as reported by Control Global and Opto 22 (secondary; the standard itself was not read).
+
+**H2 [PROPOSED] The critical functions are always visible.** A small fixed set of functions that must never fail silently (for a house: POWER, HEAT, AIR, WATER, ACCESS, LINK) is shown continuously, in a fixed order, on every Level 1 screen: one governing value and one state word each, dark when nominal. Sidebar annunciator blocks (K2) do the same job on Level 2 and below.
+*Why:* this is the Safety Parameter Display System idea from nuclear control rooms: continuous display of each safety function's status with rapid drill-down [NUREG-0700 5.1-1, 5.1-3]. High-priority alerts get a fixed place rather than a scrolling list [NUREG-0700 4.2.7-1].
+
+**H3 [PROPOSED] Rest and wake belong to Level 1.** C5a (rest quiet, wake on attention) applies to displays that are mostly glanced at. Level 2 and below are opened deliberately, so they open awake.
 
 ---
 
@@ -121,6 +144,7 @@ A new element takes the colour of the thing it belongs to. If it belongs to the 
 *Seen in:* post-burn path is sky *and* dashed; caution band is yellow *and* reads CAUTION.
 
 **C5 [OPEN] Day and night palettes.** A wall display in a bedroom or hallway at night may need a dimmed palette, as ship bridges use day, dusk and night modes. Not needed for the KSP panel.
+*What the chart standard says:* three palettes are mandatory on electronic charts (day, dusk, night); at night the largest coloured areas are held to about 1.3 cd/m², against 80 in sunlight, and only fine lines may be bright; anything added beside the chart must never emit more light than the chart does [IHO S-52 §2, §4.2]. That is the "rest" treatment (C5a) with a number on it: at night it is the *areas* (frame blocks) that must go dark, while thin lines and digits may stay legible.
 
 **C5a [ADOPTED] Rest quiet, wake on attention.** A display that is mostly glanced at rests in a quiet treatment: dark or muted frame, readouts fully legible (plate 1b, row D). When the operator approaches or operates it, it wakes to the full LCARS treatment. An alert brightens the alert elements whatever the state. The glance readouts must stay readable at rest, since at rest they are the whole point of the display.
 *Open:* which full treatment to wake to, canon-bright A or muted B (plate 1b). The user worries A may be too tiring for a display looked at for long, and will play-test both on the KSP panel.
@@ -133,6 +157,14 @@ A new element takes the colour of the thing it belongs to. If it belongs to the 
 - peach `#FF8866`: already in the palette and unused, but close to the orange of the in-atmosphere trajectory;
 - rose `#FF88BB`: echoes aviation's magenta for commanded targets; needs checking against red and lilac;
 - violet `#AA88FF`: clearly separate from the warm colours; needs checking against blue and lilac.
+
+**C8 [PROPOSED] Orange is focus.** Within measured data, orange marks what the operator is attending to: the NOW line, the selected item, the recommended row. It is "tan, but this one". It is never an alert colour and never a third alert level.
+*Seen in:* rulebook plates 3 and 4 (NOW line, best departure); catalog plates S5, S7 (selected part, selected nuclide).
+
+**C9 [PROPOSED] True colour only where colour is the measurement.** Real-world colour (a rainbow, a lamp's white point, a star's tint) is allowed only when colour itself is the quantity shown, and only inside a bounded swatch or strip. It never spreads to chrome or to other data.
+*Seen in:* catalog plate S2 (the spectrum strip under the line plot).
+
+**C10 [OPEN] How many data colours.** The role palette uses eight data hues (tan, orange, sky, blue, lilac, gold, yellow, red) plus greys. Guidance varies: seven to ten simultaneous colours are distinguishable at the nuclear guideline's separation [NUREG-0700 1.3.8-7], six or fewer is called good practice on flight decks [AC 25-11A 31.c(5)(c)], five or fewer optimum for the ISS [SSP 50313 App. B.2]. The palette is inside the first and outside the other two. Whether any single screen should be held to six is a question for the plates.
 
 ---
 
@@ -151,6 +183,20 @@ A new element takes the colour of the thing it belongs to. If it belongs to the 
 **T4 [PROPOSED] Precision matches meaning.** Show as many digits as the operator can act on, not as many as the data has. Precision may change with magnitude (for example, one decimal under 100, none above).
 
 **T5 [ADOPTED] Countdowns use T- and T+.** Times to an event are T-MM:SS; times since, T+MM:SS.
+
+**T6 [PROPOSED] One time axis.** On any plot against time, the past is on the left (measured: tan, solid), the present is one orange NOW line, and the future is on the right (forecast or planned: sky, dashed). Plots that share a screen share the axis, so that causes line up with effects. A field (waterfall) obeys the same rule: right of NOW it is empty, and only the prediction continues. Where the other axis already has a fixed direction of its own (longitude on a map, the hours of a day), time runs down the page instead, oldest at the top, and NOW becomes a horizontal line.
+*Seen in:* rulebook plate 3; catalog plates H7, H8, S1, S4; running downward in H9 and S9.
+
+**T7 [PROPOSED] Size text by viewing distance.** Character height is set as a visual angle: 16 arcminutes is the floor, 20 to 22 is preferred for reading [NUREG-0700 1.3.1-4]; NASA gives 15 minimum and 24 or more preferred [NASA-STD-3001 Vol 2 App. F.5.1]. Height = distance × arcminutes / 3438.
+
+| Viewing distance | Floor (16′) | Reading (22′) | Glance layer (about 3 × reading) |
+|---|---|---|---|
+| 0.4 m (phone, PADD) | 1.9 mm | 2.6 mm | 8 mm |
+| 0.7 m (desk monitor) | 3.3 mm | 4.5 mm | 13 mm |
+| 2 m (wall panel from the doorway) | 9.3 mm | 12.8 mm | 38 mm |
+| 4 m (across the room) | 18.6 mm | 25.6 mm | 77 mm |
+
+So a wall panel's Level 1 screen cannot carry study-layer text for across-the-room reading at all: at 4 m only the glance layer exists, and the rest is for when the operator walks up. This is the arithmetic behind L8 and C5a. Contrast: 6:1 at least, 10:1 preferred [NUREG-0700 11.3.1.4.1-2].
 
 ---
 
@@ -238,6 +284,46 @@ An element may only move up a layer when its state becomes abnormal (C2). Detail
 
 ---
 
+## 5b. Fields, spectra and log scales
+
+A *field* is a quantity over two dimensions shown as brightness: a spectrogram, a waterfall, a heat matrix.
+
+**F1 [PROPOSED] Field ramps rise steadily in brightness and contain no alert hue.** The sequential ramp runs black, violet, tan, near-white; the diverging ramp runs sky, dark, tan. Neither passes through yellow or red, so an alert colour on the same screen still means only an alert.
+*Why:* rainbow maps have no natural order and change unevenly, inventing features and hiding real ones; a good map increases in lightness monotonically [Crameri et al. 2020; Moreland 2016]. Tonal gradation is for relative values only [NUREG-0700 1.3.8-3]. Flight-deck guidance lets imagery use extra colours only if it does not interfere with the alerting colours [AC 25.1322-1 11.g, secondary].
+
+**F2 [PROPOSED] A limit on a field is a line, not a colour.** Thresholds are drawn as contours, brackets or reference lines over the field. The ramp never changes hue to say "too much".
+
+**F3 [PROPOSED] A field comes with its marginals.** Brightness cannot be read as a number. Every field is accompanied by the slice at the cursor (or at NOW) and the profile along the other axis, on shared axes, and that is where values are read.
+
+**F4 [PROPOSED] Log scales look log.** Decades are ticked and labelled; a segmented bar on a log scale has one segment per decade or fixed fraction of one (the *decade bar*).
+
+**F5 [PROPOSED] A model overlays the measurement, never replaces it.** Predictions, fits and theoretical curves are sky and dashed, drawn over the measured data in tan (C3, C4). Where they differ, the difference is the finding, so it gets a number.
+
+**F6 [PROPOSED] One ramp key is allowed.** The "no legends" rule (G2) has one exception: the small strip that gives a field's ramp its end values is the axis of that field, and stays in the study layer.
+
+*Seen in:* catalog plates S1 (waterfall with both marginals, model overlay, residual), S2 (spectrum, true-colour strip), S3 (spectrogram), S4, S7 (log scales).
+
+---
+
+## 5c. Diagrams
+
+**M1 [PROPOSED] Schematic, not picture.** A diagram is reduced to what the operator decides with: no perspective, no shading, no textures, no equipment internals unless they are the subject, and no animation that carries no data. Equipment state is drawn by fill plus a word: running, closed or energised is solid; stopped, open or dead is outline.
+*Why:* the high-performance HMI findings (remove 3D, gradients and spinning pumps; show state by brightness plus a word) and the nuclear guideline (minimum detail, no shadowed or highly detailed icons) [NUREG-0700 1.2.8-1; ISA-101 practice via Control Global, secondary].
+
+**M2 [PROPOSED] Values live where they are measured.** A temperature is written on the pipe it belongs to, not in a table beside the drawing. Line origins and destinations are named [NUREG-0700 1.2.8-3].
+
+**M3 [PROPOSED] Flow is drawn honestly.** Direction is shown by chevrons, only where something is flowing. If width is used, it is proportional to the quantity. A path with no flow stays on the diagram as a dim line (K1, L3). What changes is more salient than what is static [NUREG-0700 1.2.8-6]. Lines avoid crossing; where they join, a dot says so [NASA-STD-3001 App. F.5.9].
+
+**M4 [PROPOSED] Plans carry marks, not paint.** A floor or deck plan keeps a fixed orientation and is reduced to walls and openings in reference blue. State goes on it as small marks (a person, a lit lamp, an open window). Rooms are not filled with colour; the only colour that can take over a room's outline is an alert's.
+
+**M5 [PROPOSED] Exploded views keep one axis and share their numbers with a table.** Parts separate along a single axis, in true order and true proportion. Each part carries a numbered leader; the same number keys the table that holds mass, power or state. The selected part is marked with a reticle, not by recolouring everything else.
+
+**M6 [PROPOSED] Graphs hold still.** In a node-link diagram each node keeps its position from one day to the next (L3). Link quality is line weight and style (C4), and the numbers live in the table.
+
+*Seen in:* catalog plates H1 (plan), H2 (one-line), H3 and S6 (mimics), H6 (graph), S5 (exploded view), S7 (grid chart).
+
+---
+
 ## 6. Alerts
 
 **A1 [ADOPTED] Dark cockpit.** When everything is normal, the alert band is dark and quiet. Only abnormal states light up.
@@ -251,6 +337,19 @@ An element may only move up a layer when its state becomes abnormal (C2). Detail
 
 **A5 [PROPOSED] Alerts must stay rare.** An alert that fires during normal operation will be ignored when it matters. If an alert is often active and ignored, fix its threshold or remove it.
 *Why:* alarm floods and nuisance alarms are a leading issue in the control-room guidance.
+*Numbers:* process plants aim for about six alarms an hour per operator, with twelve the most that can be managed, and treat more than ten in ten minutes as a flood [ISA-18.2 as summarised by Siemens, secondary]. A house has one distracted operator and no shift: a caution or warning more than about once a week is already a nuisance.
+
+**A6 [PROPOSED] New, acknowledged and cleared look different.** A new alert is solid. An acknowledged alert that is still active is outlined. A cleared alert leaves the band and stays in the list with its clearing time. An alert that clears and returns is a new alert.
+*Source:* [NUREG-0700 4.2.3-1, 4.2.3-6]; ships use the same three states [IMO MSC.191(79) 5.7.1].
+
+**A7 [PROPOSED] Almost nothing flashes.** Flashing is reserved for an unacknowledged WARNING. It is applied to a marker beside the value, never to text that must be read, at 2 to 3 Hz with equal on and off time, and it stops on acknowledgement.
+*Source:* [NUREG-0700 1.3.10-9 to -13]; [IMO MSC.191(79) 5.5.4] reserves flashing for unacknowledged alarms; [NASA-STD-3001 App. F.5.11] gives 3 Hz at 50 % for high priority and lets the crew stop it.
+
+**A8 [PROPOSED] The alert list is the second place, not the first.** The band and the annunciator blocks carry the alert; the list (most severe first, then newest, with a gap every four or five rows) is where the rest are read. Nobody should scroll to find a warning.
+*Source:* [NUREG-0700 4.2.2-2, 4.2.8-1 to -4].
+
+**A9 [PROPOSED] Silenced alerts stay visible.** An alert that has been shelved shows where it would have appeared, dim, with the time it returns.
+*Source:* [NUREG-0700 4.1.3-2]; ISA-18.2 shelving (secondary).
 
 ---
 
@@ -261,7 +360,23 @@ An element may only move up a layer when its state becomes abnormal (C2). Detail
 
 **K2 [PROPOSED] Numbered sidebar blocks for navigation.** Screen selection lives in the sidebar as numbered blocks (01 ENERGY, 02 CLIMATE…). Screen-specific options use a second series (B1, B2).
 
-**K3 [OPEN] Touch targets and feedback.** Minimum touch size and press feedback for the Fold "Conn" panel and Home Assistant wall displays are not decided yet.
+**K3 [PROPOSED] Touch targets are at least 10 mm, 3 mm apart, and act on release.** Sizes are physical, so the pixel figure follows from the screen (an 8-inch PADD at about 7 px per mm needs 70 px). Above about 22 mm nothing is gained. A control acts when the finger lifts while still on it, not when it lands, and sliding off cancels. Feedback appears within 100 ms.
+*Source:* [NUREG-0700 11.3.2.3.6-2, -6, -7]; lift-off activation gives the fewest errors [FAA human factors guidance citing Sears; WCAG 2.5.2].
+
+**K4 [PROPOSED] Command and feedback are separate.** A control shows what was asked for (sky: a command is a plan) and what is (tan), until they agree. In between, it names what is happening: OPENING, LOCKING, STARTING. A command that was accepted says so.
+*Why:* a control that shows only the commanded state reports the operator's wish as fact. *Source:* [NASA-STD-3001 App. F.4.3.2] (indication that a command was accepted); [NUREG-0700 7.3.1-7].
+
+**K5 [PROPOSED] Consequential actions take two steps.** Anything hard to undo or with effect outside the room (unlock, disarm, open the garage, shut off water, start a burn) is armed, then confirmed, with a visible timeout that disarms it. The confirmation names the object, not just the verb: CONFIRM UNLOCK ENTRY.
+*Source:* [NUREG-0700 7.3.1-6, 7.3.3-1, 7.3.3-2]; [NASA-STD-3001 App. F.4.3.2] requires two independent commands for critical controls.
+
+**K6 [PROPOSED] An inhibited control says why.** K1 keeps a disabled control in place; K6 adds the reason, in two or three words: INHIBIT · DOOR OPEN. When the block clears, the action does not run by itself.
+*Source:* [NUREG-0700 7.3.4-3, 7.3.4-5].
+
+**K7 [PROPOSED] Round ends mean touch.** Only pill-ended shapes and numbered sidebar blocks are operable. Everything rectangular is information. A readout is never secretly a button.
+*Why:* the McCain lesson (case studies) is about controls whose nature and ownership were not evident. Canon agrees: pills are the buttons.
+
+**K8 [PROPOSED] A mode selector shows every mode.** All the modes are present side by side, the current one lit, the others idle (L5).
+*Source:* [NUREG-0700 7.3.1-2].
 
 ---
 
@@ -321,7 +436,9 @@ Elements seen on screen, with the job each one can do. These are a vocabulary, n
 
 ## Sources to mine next
 
-None of these has been read for this rulebook yet; they are the list for future iterations.
+Status after the November 2026 source check. **Read directly:** NUREG-0700 Rev 3; IMO MSC.191(79); IHO S-52 (ed. 6.1.1); 14 CFR 25.1322; AC 25-11A (2007); NASA-STD-3001 Vol 2 Appendix F; SSP 50313 (ISS display standard); Crameri et al. 2020 and Moreland 2016 on colour maps. **Known only through secondary summaries** (paywalled or unreachable): ISA-101, ISA-18.2, EEMUA 191, IEC 62288, MIL-STD-1472H, ISO 9241, AC 25-11B. Rules that cite a secondary source say so. Not confirmed anywhere: that ISA-101 itself mandates grey backgrounds or names the four levels (those come from Hollifield's handbook and practitioners), and any statement by Okuda about elbows, button numbers or palettes by era.
+
+The original list, for future iterations:
 
 - FAA AC 25-11B *Electronic Flight Displays* (and AC 23.1311-1 for smaller aircraft): colour meanings, symbols, clutter, mode annunciation.
 - 14 CFR 25.1322: crew alerting levels and colours.
@@ -364,6 +481,8 @@ Every colour token in `static/ops.js`, including the ones not yet used, so new w
 ---
 
 ## Changelog
+
+- **v0.4 (2026-11-23):** widened beyond aviation, with a source check. New sections: 0b display hierarchy (H1–H3), 5b fields, spectra and log scales (F1–F6), 5c diagrams (M1–M6). New rules: C8 orange is focus, C9 true colour, C10 colour count (open), T6 one time axis, T7 text size by viewing distance, A6–A9 alert states, flashing, list, shelving, K3 resolved as proposed, K4–K8 controls. C5 gained the chart standard's night figures. All new rules are PROPOSED. Companion: the pattern catalog in `docs/catalog/`.
 
 - **v0.3 (2026-09-28):** principle 5 (read at a glance, reward study); R5 value in context; section 4b readout vocabulary and salience layers; C7 adopted (burns get their own colour, hue open); T2 scope adopted as the user phrased it; C5 put back in order; Appendix A full palette; Tufte and Few added to sources.
 - **v0.2 (2026-09-28):** canon screenshots from the user (DS9 medical panel, runabout nav panel, engineering rendering, DS9 dot matrix, TNG transporter). Added L1a two frame weights, L9 area earns its keep, inset form under L6, C6 frame vs data colours, C7 burn colour (open), gold in the colour table, T2 scope, the canon form of R3, and section 10 canon vocabulary.

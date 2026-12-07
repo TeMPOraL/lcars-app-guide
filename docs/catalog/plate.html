@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>LCARS plate viewer</title>
+<!-- Single-plate viewer for development: plate.html?p=h1[&v=0][&vb=x,y,w,h][&scale=2]. Used by shot.mjs for headless screenshots. -->
+<style>
+  @font-face { font-family: Antonio; src: url(fonts/Antonio.ttf) format("truetype"); font-weight: 100 700; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  svg { display: block; }
+</style>
+<div id="o"></div>
+<script src="kit.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), id = q.get("p");
+  const s = document.createElement("script");
+  s.src = `plates/${id}.js`;
+  s.onload = async () => {
+    await Promise.all([document.fonts.load("700 20px Antonio"), document.fonts.load("600 20px Antonio")]);
+    const p = PLATES.find((p) => p.id === id), v = q.get("v") != null ? p.variants[+q.get("v")] : undefined;
+    if (v && v.theme) LC.theme(v.theme);
+    document.getElementById("o").innerHTML = p.render(v);
+    const el = document.querySelector("svg"), scale = +(q.get("scale") || 1);
+    let w = p.W, h = p.H;
+    if (q.get("vb")) { const b = q.get("vb").split(",").map(Number); el.setAttribute("viewBox", b.join(" ")); w = b[2]; h = b[3]; }
+    el.setAttribute("width", w * scale); el.setAttribute("height", h * scale);
+    document.title = "ready";
+  };
+  s.onerror = () => { document.getElementById("o").textContent = "no such plate: " + id; };
+  document.head.appendChild(s);
+  window.onerror = (m, src, line) => { document.body.insertAdjacentHTML("beforeend", `<pre style="color:#f55;font:14px monospace;padding:8px">${m} @ ${src}:${line}</pre>`); };
+</script>
